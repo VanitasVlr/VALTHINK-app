@@ -122,6 +122,7 @@ main { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 120px; }
 .match-rr { font-size: 11px; font-weight: 800; }
 .win-text { color: #10B981; }
 .loss-text { color: #FF4655; }
+
 /* CARRIERE */
 .career-header-title { font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .gold-bar { display: inline-block; width: 4px; height: 18px; background: #FACC15; border-radius: 2px; }
@@ -154,7 +155,6 @@ main { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 120px; }
 .coach-tip { padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 8px; }
 .coach-tip.good { background: rgba(16,185,129,0.12); border-left: 3px solid #10B981; }
 .coach-tip.warn { background: rgba(250,204,21,0.12); border-left: 3px solid #FACC15; }
-
 /* BOUTIQUE */
 .store-top-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
 .store-subtitle { font-size: 11px; font-weight: 700; color: #67E8F9; letter-spacing: 1px; margin-left: 12px; }
@@ -203,6 +203,7 @@ main { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 120px; }
 .skin-vp { font-size: 14px; font-weight: 900; color: #FFF; }
 .skin-arrow { color: #67E8F9; font-weight: 900; }
 .skin-euro { font-size: 10px; color: #8B97A4; }
+
 /* ARMURERIE, SPRAYS & IDENTITE */
 .armory-cat { font-size: 11px; font-weight: 900; color: #ECE8E1; letter-spacing: 1.2px; display: flex; align-items: center; gap: 8px; margin: 16px 0 8px 0; }
 .weapon-card { background: #131D27; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: 0.2s; }
@@ -213,53 +214,4 @@ main { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 120px; }
 .w-art { height: 48px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 6px 0; }
 .w-skin { font-size: 11px; color: #94A3B8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .collection-value-card { background: linear-gradient(135deg, #17222E 0%, #0E1720 100%); border: 1px solid rgba(103, 232, 249, 0.25); border-radius: 14px; padding: 16px; margin-top: 18px; }
-.cv-label { font-size: 11px; font-weight: 900; color: #67E8F9; letter-spacing: 1px; margin-bottom: 6px; }
-.cv-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-.cv-vp { font-size: 26px; font-weight: 900; color: #FFF; }
-.cv-vp span { font-size: 13px; color: #10B981; }
-.cv-euro { font-size: 14px; font-weight: 700; color: #94A3B8; }
-.cv-owned { font-size: 12px; color: #64748B; font-weight: 600; }
-
-.invite-banner { background: linear-gradient(90deg, rgba(255,70,85,0.18), #131D27); border: 1px solid #FF4655; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.invite-title { font-size: 10px; font-weight: 900; color: #FF4655; letter-spacing: 1px; }
-.invite-desc { font-size: 13px; font-weight: 700; color: #FFF; }
-.invite-desc span { color: #8B97A4; }
-.invite-btn { background: none; border: 1px solid #FACC15; color: #FACC15; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 900; cursor: pointer; }
-
-.wheel-card { background: #131D27; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
-.wheel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 120px; flex-shrink: 0; }
-.wheel-slot { background: #0B1219; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 24px; position: relative; cursor: pointer; }
-.wheel-slot span { position: absolute; bottom: 3px; right: 5px; font-size: 9px; font-weight: 900; color: #8B97A4; }
-.wheel-slot.active { border-color: #FF4655; background: rgba(255,70,85,0.15); }
-.wheel-preview { flex: 1; text-align: center; }
-.wheel-slot-title { font-size: 14px; font-weight: 900; color: #FF4655; margin: 2px 0 6px 0; }
-.wheel-big-icon { font-size: 38px; background: #0B1219; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px; margin-bottom: 6px; }
-.wheel-spray-name { font-size: 11px; font-weight: 800; color: #FFF; }
-
-.sprays-grid, .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.spray-card { background: #131D27; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; }
-.spray-card:active { border-color: #67E8F9; }
-.spray-art { font-size: 30px; margin-bottom: 6px; }
-.spray-name { font-size: 10px; font-weight: 700; color: #CBD5E1; line-height: 1.2; }
-
-.id-preview-card { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
-.id-banner-art { width: 64px; height: 96px; background: linear-gradient(180deg, #F59E0B, #7C2D12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 32px; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
-.id-card-title { font-size: 16px; font-weight: 900; color: #FFF; margin: 2px 0; }
-.id-player-title { font-size: 12px; font-weight: 700; color: #94A3B8; margin-bottom: 8px; }
-.id-badges { display: flex; gap: 6px; flex-wrap: wrap; }
-.id-badge { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12); padding: 3px 7px; border-radius: 4px; font-size: 9px; font-weight: 800; color: #CBD5E1; }
-
-.toggle-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); gap: 10px; }
-.toggle-title { font-size: 12px; font-weight: 800; color: #FFF; }
-.toggle-desc { font-size: 10px; color: #8B97A4; }
-.val-switch { width: 38px; height: 20px; accent-color: #10B981; cursor: pointer; flex-shrink: 0; }
-
-.player-card-item { background: #131D27; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; text-align: center; cursor: pointer; }
-.player-card-item:active { border-color: #FF4655; }
-.pc-art { height: 110px; background: linear-gradient(180deg, #1E1B4B, #0B1219); display: flex; align-items: center; justify-content: center; font-size: 36px; }
-.pc-name { padding: 8px 4px; font-size: 10px; font-weight: 800; color: #FFF; }
-
-/* VISEURS, PARAMETRES & BARRE DU BAS */
-.ch-card { background: #131D27; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-.ch-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.ch-preview { width: 52px; height: 52px; backgrou
+.cv-label { font-size: 11px; font-weight: 900; color: #67E8F9; letter-spacing: 1px; margin
