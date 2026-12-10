@@ -114,135 +114,7 @@
           <span>CODE DU GROUPE</span>
           <span>💬</span>
         </div>
-        <div class="party-option-row" style="border:none;">
-          <span>GROUPE FERMÉ</span>
-          <input type="checkbox" class="val-switch" checked onchange="document.getElementById('party-privacy-text').innerText = this.checked ? 'CLOSED' : 'OPEN'">
-        </div>
-      </div>
-
-      <button class="riot-btn" style="margin-bottom:14px;" onclick="inviteFriend()">INVITER</button>
-
-      <div class="creator-card">
-        <div>
-          <div class="creator-title">Envie de jouer avec le développeur ?</div>
-          <div class="creator-pseudo">Vanitas TikTok <span>#ego</span></div>
-        </div>
-        <button class="copy-creator-btn" onclick="copyCode(this, 'Vanitas TikTok#ego')">COPIER</button>
-      </div>
-      <div class="profile-card" style="padding:14px;">
-        <div class="daily-header" style="margin-bottom:4px;">
-          <span class="act-title" style="font-size:12px;">FILE • <span id="queue-status-text" style="color:#FF4655;">INACTIF</span></span>
-        </div>
-        <div class="section-desc" style="margin-bottom:10px;" id="queue-sub-text">Prêt à entrer en file</div>
-        <button class="riot-btn" id="find-match-btn" onclick="toggleQueue(this)" style="margin-bottom:14px;">TROUVER UNE PARTIE</button>
-
-        <div class="auto-panel">
-          <div class="auto-header" onclick="toggleAutoSection('auto-queue-body')">
-            <div>
-              <div class="toggle-title">FILE AUTO</div>
-              <div class="toggle-desc" id="auto-queue-summary">Appuyez pour configurer</div>
-            </div>
-            <button class="auto-activate-btn" id="auto-queue-btn" onclick="event.stopPropagation(); activateAutoQueue(this)">ACTIVER</button>
-          </div>
-
-          <div class="auto-body" id="auto-queue-body">
-            <div class="mini-label" style="margin:10px 0 8px 0;">LANCER LA FILE DÈS QUE L'UN DE CES CAS SE PRODUIT</div>
-
-            <div class="cond-box">
-              <div class="cond-top"><span>Un compte à rebours se termine</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
-              <div class="cond-choices">
-                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">00:30</button>
-                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">01:00</button>
-                <button class="c-choice active cq-time" onclick="selectGroupBtn(this, '.cq-time')">02:00</button>
-                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">05:00</button>
-              </div>
-            </div>
-
-            <div class="cond-box">
-              <div class="cond-top"><span>Le groupe atteint X joueurs</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
-              <div class="cond-choices">
-                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">2</button>
-                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">3</button>
-                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">4</button>
-                <button class="c-choice active cq-num" onclick="selectGroupBtn(this, '.cq-num')">5</button>
-              </div>
-            </div>
-
-            <div class="cond-box">
-              <div class="cond-top"><span>Tout le groupe est prêt</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
-            </div>
-
-            <div class="cond-box">
-              <div class="cond-top"><span>Un ami choisi se connecte</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
-            </div>
-
-            <div class="cond-box">
-              <div class="cond-top"><span>Un ami choisi rejoint mon groupe</span><input type="checkbox" class="val-switch" onchange="toggleFriendWatch(this)"></div>
-              <div class="watch-friends-list" id="watch-friends-box" style="display:none;">
-                <div class="mini-label" style="margin:8px 0 6px 0;">AMIS À SURVEILLER</div>
-                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● aimeR ovsievlr#K2R</div>
-                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● E36Gang#3699</div>
-                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● Fille100aim#SUN</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="profile-card" style="padding:14px;">
-        <div class="auto-header" onclick="toggleAutoSection('auto-agent-body')">
-          <div>
-            <div class="toggle-title">SÉLECTION AUTO D'AGENT</div>
-            <div class="toggle-desc" id="auto-agent-status">Désactivée • appuyez pour configurer</div>
-          </div>
-          <input type="checkbox" class="val-switch" onclick="event.stopPropagation()" onchange="document.getElementById('auto-agent-status').innerText = this.checked ? 'Activée • verrouillage instantané' : 'Désactivée • appuyez pour configurer'">
-        </div>
-
-        <div class="auto-body" id="auto-agent-body">
-          <div class="toggle-row" style="margin-top:12px;">
-            <span class="toggle-title">Moment de sélection</span>
-            <span style="color:#FF4655; font-size:12px; font-weight:800;">Instantané ▾</span>
-          </div>
-
-          <div class="sub-tabs">
-            <button class="sub-tab-btn active" onclick="switchAgentMode('all', this)">TOUTES LES CARTES</button>
-            <button class="sub-tab-btn" onclick="switchAgentMode('permap', this)">PAR CARTE</button>
-          </div>
-
-          <p class="section-desc">Classez jusqu'à 5 agents. Le premier que vous possédez et encore libre est sélectionné.</p>
-
-          <div id="agent-mode-all">
-            <div class="map-pick-card" id="map-card-all" onclick="openAgentModal('all', 'Toutes les cartes')">
-              <span class="map-pick-name">Toutes les cartes</span>
-              <div class="map-pick-right"><div class="picked-badges" id="badges-all"></div><span>▸</span></div>
-            </div>
-          </div>
-
-          <div id="agent-mode-permap" style="display:none;">
-            <div class="map-pick-card" id="map-card-abyss" onclick="openAgentModal('abyss', 'Abyss')"><span class="map-pick-name">🌉 Abyss</span><div class="map-pick-right"><div class="picked-badges" id="badges-abyss"></div><span>▸</span></div></div>
-            <div class="map-pick-card" id="map-card-ascent" onclick="openAgentModal('ascent', 'Ascent')"><span class="map-pick-name">🏛️ Ascent</span><div class="map-pick-right"><div class="picked-badges" id="badges-ascent"></div><span>▸</span></div></div>
-            <div class="map-pick-card" id="map-card-bind" onclick="openAgentModal('bind', 'Bind')"><span class="map-pick-name">🏜️ Bind</span><div class="map-pick-right"><div class="picked-badges" id="badges-bind"></div><span>▸</span></div></div>
-            <div class="map-pick-card" id="map-card-breeze" onclick="openAgentModal('breeze', 'Breeze')"><span class="map-pick-name">🏝️ Breeze</span><div class="map-pick-right"><div class="picked-badges" id="badges-breeze"></div><span>▸</span></div></div>
-            <div class="map-pick-card" id="map-card-corrode" onclick="openAgentModal('corrode', 'Corrode')"><span class="map-pick-name">🏭 Corrode</span><div class="map-pick-right"><div class="picked-badges" id="badges-corrode"></div><span>▸</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MODALE CLASSER LES AGENTS -->
-    <div class="agent-modal-overlay" id="agent-modal">
-      <div class="agent-modal-box">
-        <div class="modal-title" id="modal-map-title">Classer les agents • Abyss</div>
-        <div class="section-desc" style="margin-bottom:10px;">Classez jusqu'à 5 agents. Le premier libre est sélectionné.</div>
-        <div id="modal-selected-list" class="modal-rank-list"></div>
-        <div class="agents-roster-grid" id="modal-roster-grid"></div>
-        <div class="modal-actions">
-          <button class="modal-btn cancel" onclick="closeAgentModal()">Annuler</button>
-          <button class="modal-btn ok" onclick="saveAgentModal()">OK</button>
-        </div>
-      </div>
-    </div>
-
+        <div class="party-option
     <!-- ONGLET 1 : STATS -->
     <section id="tab-stats" class="tab-content active">
       <div class="search-box">
@@ -313,6 +185,7 @@
         </div>
       </div>
     </section>
+
     <!-- ONGLET 2 : CARRIÈRE -->
     <section id="tab-career" class="tab-content">
       <div class="career-header-title"><span class="gold-bar"></span> CARRIÈRE <span class="loaded-tag">[10 CHARGÉES]</span></div>
@@ -330,53 +203,4 @@
           <span class="live-badge">EN DIRECT</span>
         </div>
         <div class="act-big-stats">
-          <div><div class="mini-label">[VICTOIRES]</div><div class="big-cyan">50%</div></div>
-          <div><div class="mini-label">[K/D]</div><div class="big-gold">0,85</div></div>
-          <div><div class="mini-label">[MOY. PS]</div><div class="big-white">196</div></div>
-        </div>
-        <div class="mini-label" style="margin-top:10px;">[FORME RÉCENTE]</div>
-        <div class="form-bars">
-          <span class="f-win"></span><span class="f-win"></span><span class="f-loss"></span><span class="f-loss"></span><span class="f-win"></span>
-        </div>
-      </div>
-
-      <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchCareerSub('parties', this)">PARTIES</button>
-        <button class="sub-tab-btn" onclick="switchCareerSub('analyses', this)">ANALYSES</button>
-        <button class="sub-tab-btn" onclick="switchCareerSub('coach', this)">COACH</button>
-      </div>
-
-      <div id="sub-parties" class="sub-view active">
-        <div class="match-card win">
-          <div class="match-left"><div class="agent-badge">JETT</div><div><div class="match-map">Corrode</div><div class="match-score">13 - 9 • 21 K</div></div></div>
-          <div class="match-right"><div class="match-kda">21 / 16 / 4</div><div class="match-rr win-text">1.31 K/D</div></div>
-        </div>
-      </div>
-
-      <div id="sub-analyses" class="sub-view">
-        <div class="profile-card">
-          <div class="mini-label" style="margin-bottom:8px;">COURBE RATIO K/D</div>
-          <svg viewBox="0 0 300 80" class="kd-chart"><path d="M 10 60 Q 60 20, 110 55 T 210 65 T 290 25" fill="none" stroke="#FACC15" stroke-width="3"/></svg>
-        </div>
-        <div class="profile-card">
-          <div class="act-title" style="margin-bottom:8px;"><span class="gold-bar"></span> TOP 3 RÉGIONAL</div>
-          <div class="top-row"><span>01 ENVY Goty#Haze</span><span>1105 RR</span></div>
-          <div class="top-row"><span>02 deezk#777</span><span>1013 RR</span></div>
-          <div class="top-row"><span>03 Elec5s#6863</span><span>1004 RR</span></div>
-        </div>
-      </div>
-
-      <div id="sub-coach" class="sub-view">
-        <div class="profile-card">
-          <div class="coach-tip good">🎯 <strong>Précision d'élite (42,5% HS) :</strong> Très bon taux de tirs à la tête.</div>
-          <div class="coach-tip warn">🛡️ <strong>Survie (0,85 K/D) :</strong> Joue davantage avec tes alliés pour échanger les kills.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : BOUTIQUE -->
-    <section id="tab-store" class="tab-content">
-      <div class="store-top-header">
-        <div>
-          <div class="career-header-title" style="margin-bottom:2px;"><span class="red-bar"></span> BOUTIQUE</div>
-          <div class="store-subtitle">TA ROTA
+          <div><div class="mini-
