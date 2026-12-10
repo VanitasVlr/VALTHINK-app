@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -27,7 +27,12 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp -r index.html style.css script.js www/ 2>/dev/null || cp *.html www/
+          if [ ! -f www/index.html ]; then
+            find . -maxdepth 3 -not -path './www*' -not -path './.git*' -not -path './.github*' \
+              \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -exec cp {} www/ \;
+          fi
+          ls -la www
+          test -f www/index.html
 
       - name: Initialize and build Capacitor Android project
         run: |
