@@ -3,38 +3,201 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VALTHINKS</title>
+  <title>VALTHINKS</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 118px 0;
+      background: #0b0f17;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      user-select: none;
+    }
+    .logo { font-weight: 800; font-size: 18px; letter-spacing: 0.4px; }
+    .logo span { color: #ff4655; }
+    .header-rank-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    main { padding: 14px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
+    .store-view, .armory-view { display: none; }
+    .store-view.active, .armory-view.active { display: block; }
+    .profile-card, .act-grid-card, .ch-card, .creator-card, .auto-panel, .wheel-card, .id-preview-card, .collection-value-card, .featured-bundle, .dev-card {
+      background: #131c2e;
+      border: 1px solid #23304a;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .ad-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 62px;
+      height: 46px;
+      background: #161f33;
+      border-top: 1px solid #26344f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #94a3b8;
+      z-index: 25;
+    }
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      z-index: 35;
+    }
+    nav.bottom-nav .nav-item {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    nav.bottom-nav .nav-item.active { color: #ff4655; font-weight: 700; }
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 60;
+    }
+    .drawer-overlay.open { display: flex; justify-content: flex-start; }
+    .drawer-panel {
+      width: 82%;
+      max-width: 320px;
+      height: 100%;
+      background: #111827;
+      border-right: 1px solid #26344f;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .drawer-close {
+      background: #1f2937;
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .tool-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #182235;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .tool-info { flex: 1; }
+    .tool-title { font-weight: 700; font-size: 14px; }
+    .tool-desc { font-size: 11px; color: #94a3b8; }
+    .agent-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+    .agent-modal-overlay.open { display: flex; }
+    .agent-modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #131c2e;
+      border: 1px solid #2a3b5c;
+      border-radius: 14px;
+      padding: 16px;
+    }
+  </style>
 </head>
 <body>
 
   <header>
     <div class="header-left">
       <div class="menu-btn" onclick="toggleToolsDrawer()" style="cursor:pointer;">☰</div>
-            <div class="logo">VAL<span>thinks</span></div>
+      <div class="logo">VAL<span>thinks</span></div>
     </div>
-    <div class="header-rank-pill" id="header-rank-badge" onclick="switchTab('stats', document.querySelectorAll('.nav-item')[1])">
+    <div class="header-rank-pill" id="header-rank-badge" onclick="switchTab('stats', document.querySelectorAll('nav.bottom-nav .nav-item')[1])">
       <div class="mini-gem diamond" id="header-gem"></div>
       <span id="header-rank-label">DIA 1</span>
     </div>
-    
   </header>
 
-      <!-- PAGE EN DÉVELOPPEMENT (POUR WIKI, PLAYBOOK, LINEUPS, ETC.) -->
+  <main>
+    <!-- PAGE EN DÉVELOPPEMENT (POUR WIKI, PLAYBOOK, LINEUPS, ETC.) -->
     <section id="tab-dev" class="tab-content">
       <button class="dev-back-btn" onclick="goBackFromDev()">← Retour</button>
-      
+
       <div class="dev-card">
         <div class="dev-icon">🚧</div>
         <div class="dev-badge" id="dev-module-name">MODULE</div>
         <h2 class="dev-title">Sorry, l'application est en développement</h2>
-                <p class="dev-desc">Cette fonctionnalité arrive très vite dans une prochaine mise à jour de VALTHINK.</p>
+        <p class="dev-desc">Cette fonctionnalité arrive très vite dans une prochaine mise à jour de VALTHINK.</p>
         <div class="dev-progress-bar"><div class="dev-progress-fill"></div></div>
       </div>
     </section>
 
-  <main>
-        <!-- ONGLET GROUPE -->
+    <!-- ONGLET GROUPE -->
     <section id="tab-party" class="tab-content">
       <div class="store-top-header">
         <div class="career-header-title" style="margin-bottom:0;"><span class="red-bar"></span> GROUPE</div>
@@ -114,93 +277,95 @@
           <span>CODE DU GROUPE</span>
           <span>💬</span>
         </div>
-        <div class="party-option
-    <!-- ONGLET 1 : STATS -->
-    <section id="tab-stats" class="tab-content active">
-      <div class="search-box">
-        <input type="text" id="player-input" placeholder="Pseudo#Tag (ex: Héraclès#mommy)">
-        <button onclick="searchPlayer(this)">🔍</button>
+        <div class="party-option-row" style="border:none;">
+          <span>GROUPE FERMÉ</span>
+          <input type="checkbox" class="val-switch" checked onchange="document.getElementById('party-privacy-text').innerText = this.checked ? 'CLOSED' : 'OPEN'">
+        </div>
       </div>
 
-      <div class="profile-card">
-        <div class="profile-header">
-          <div class="avatar-box">
-            <div class="avatar-img">👤</div>
-            <div class="level-badge">142</div>
+      <button class="riot-btn" style="margin-bottom:14px;" onclick="inviteFriend()">INVITER</button>
+
+      <div class="creator-card">
+        <div>
+          <div class="creator-title">Envie de jouer avec le développeur ?</div>
+          <div class="creator-pseudo">Vanitas TikTok <span>#ego</span></div>
+        </div>
+        <button class="copy-creator-btn" onclick="copyCode(this, 'Vanitas TikTok#ego')">COPIER</button>
+      </div>
+      <div class="profile-card" style="padding:14px;">
+        <div class="daily-header" style="margin-bottom:4px;">
+          <span class="act-title" style="font-size:12px;">FILE • <span id="queue-status-text" style="color:#FF4655;">INACTIF</span></span>
+        </div>
+        <div class="section-desc" style="margin-bottom:10px;" id="queue-sub-text">Prêt à entrer en file</div>
+        <button class="riot-btn" id="find-match-btn" onclick="toggleQueue(this)" style="margin-bottom:14px;">TROUVER UNE PARTIE</button>
+
+        <div class="auto-panel">
+          <div class="auto-header" onclick="toggleAutoSection('auto-queue-body')">
+            <div>
+              <div class="toggle-title">FILE AUTO</div>
+              <div class="toggle-desc" id="auto-queue-summary">Appuyez pour configurer</div>
+            </div>
+            <button class="auto-activate-btn" id="auto-queue-btn" onclick="event.stopPropagation(); activateAutoQueue(this)">ACTIVER</button>
           </div>
-          <div class="profile-details">
-            <div class="player-name" id="display-name">Héraclès <span>#mommy</span></div>
-            <div class="platform-tabs">
-              <button class="plat-btn" onclick="selectPlatform(this)">PC</button>
-              <button class="plat-btn active" onclick="selectPlatform(this)">PS5</button>
-              <button class="plat-btn" onclick="selectPlatform(this)">XBOX</button>
+
+          <div class="auto-body" id="auto-queue-body">
+            <div class="mini-label" style="margin:10px 0 8px 0;">LANCER LA FILE DÈS QUE L'UN DE CES CAS SE PRODUIT</div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Un compte à rebours se termine</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+              <div class="cond-choices">
+                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">00:30</button>
+                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">01:00</button>
+                <button class="c-choice active cq-time" onclick="selectGroupBtn(this, '.cq-time')">02:00</button>
+                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">05:00</button>
+              </div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Le groupe atteint X joueurs</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+              <div class="cond-choices">
+                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">2</button>
+                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">3</button>
+                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">4</button>
+                <button class="c-choice active cq-num" onclick="selectGroupBtn(this, '.cq-num')">5</button>
+              </div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Tout le groupe est prêt</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Un ami choisi se connecte</span><input type="checkbox" class="val-switch" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Un ami choisi rejoint mon groupe</span><input type="checkbox" class="val-switch" onchange="toggleFriendWatch(this)"></div>
+              <div class="watch-friends-list" id="watch-friends-box" style="display:none;">
+                <div class="mini-label" style="margin:8px 0 6px 0;">AMIS À SURVEILLER</div>
+                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● aimeR ovsievlr#K2R</div>
+                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● E36Gang#3699</div>
+                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● Fille100aim#SUN</div>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="rank-showcase">
-          <div class="rank-emblem diamond">
-            <div class="gem-shape"></div>
-          </div>
-          <div class="rank-texts">
-            <div class="rank-title diamond-text" id="display-rank">DIAMANT 1</div>
-            <div class="rank-rr-big" id="display-rr">68 RR</div>
-          </div>
-        </div>
-
-        <div class="rr-progress-section">
-          <div class="rr-labels"><span>0</span><span>100</span></div>
-          <div class="rr-bar-bg"><div class="rr-bar-fill" id="rr-bar" style="width: 68%;"></div></div>
-        </div>
-
-        <div class="next-rank-box">
-          <div class="winrate-big">56,2 % DE VICTOIRES</div>
-          <div class="next-rank-info">
-            <div class="next-title">PROCHAIN RANG</div>
-            <div class="next-desc">32 RR pour DIAMANT 2 - environ 2 victoires à +18 RR</div>
-          </div>
-        </div>
       </div>
 
-      <div class="status-banner" onclick="triggerGameAnim(this)">
-        <div class="status-left">
-          <div class="pulse-dot" id="status-dot"></div>
+      <div class="profile-card" style="padding:14px;">
+        <div class="auto-header" onclick="toggleAutoSection('auto-agent-body')">
           <div>
-            <div class="status-title" id="status-title">En attente de partie</div>
-            <div class="status-sub" id="status-sub">Appuie pour simuler une arrivée en game</div>
+            <div class="toggle-title">SÉLECTION AUTO D'AGENT</div>
+            <div class="toggle-desc" id="auto-agent-status">Désactivée • appuyez pour configurer</div>
           </div>
+          <input type="checkbox" class="val-switch" onclick="event.stopPropagation()" onchange="document.getElementById('auto-agent-status').innerText = this.checked ? 'Activée • verrouillage instantané' : 'Désactivée • appuyez pour configurer'">
         </div>
-        <span class="status-icon">⚡</span>
-      </div>
 
-      <div class="history-header">DERNIERS MATCHS</div>
-      <div class="match-list">
-        <div class="match-card win">
-          <div class="match-left"><div class="agent-badge">JETT</div><div><div class="match-map">Ascent</div><div class="match-score">13 - 7 • MVP</div></div></div>
-          <div class="match-right"><div class="match-kda">24 / 12 / 5</div><div class="match-rr win-text">+22 RR</div></div>
-        </div>
-        <div class="match-card loss">
-          <div class="match-left"><div class="agent-badge">REYNA</div><div><div class="match-map">Haven</div><div class="match-score">10 - 13</div></div></div>
-          <div class="match-right"><div class="match-kda">19 / 17 / 4</div><div class="match-rr loss-text">-16 RR</div></div>
-        </div>
-      </div>
-    </section>
+        <div class="auto-body" id="auto-agent-body">
+          <div class="toggle-row" style="margin-top:12px;">
+            <span class="toggle-title">Moment de sélection</span>
+            <span style="color:#FF4655; font-size:12px; font-weight:800;">Instantané ▾</span>
+          </div>
 
-    <!-- ONGLET 2 : CARRIÈRE -->
-    <section id="tab-career" class="tab-content">
-      <div class="career-header-title"><span class="gold-bar"></span> CARRIÈRE <span class="loaded-tag">[10 CHARGÉES]</span></div>
-
-      <div class="filter-label">PLATEFORME</div>
-      <div class="filter-row">
-        <button class="filter-btn c-plat" onclick="selectGroupBtn(this, '.c-plat')">PC</button>
-        <button class="filter-btn active c-plat" onclick="selectGroupBtn(this, '.c-plat')">PS5</button>
-        <button class="filter-btn c-plat" onclick="selectGroupBtn(this, '.c-plat')">XBOX</button>
-      </div>
-
-      <div class="act-grid-card">
-        <div class="act-top">
-          <div class="act-title"><span class="gold-bar"></span> PERFORMANCE DE L'ACTE</div>
-          <span class="live-badge">EN DIRECT</span>
-        </div>
-        <div class="act-big-stats">
-          <div><div class="mini-
+          <div class="sub-tabs">
+            
