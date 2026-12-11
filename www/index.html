@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>VALTHINKS</title>
-  <link rel="stylesheet" href="style.css">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -37,6 +36,7 @@
       justify-content: center;
       font-size: 18px;
       user-select: none;
+      cursor: pointer;
     }
     .logo { font-weight: 800; font-size: 18px; letter-spacing: 0.4px; }
     .logo span { color: #ff4655; }
@@ -45,19 +45,27 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: #1e293b;
+      border: 1px solid #6d28d9;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+    .mini-gem {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      background: #a855f7;
+      display: inline-block;
     }
     main { padding: 14px; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
     .sub-view, .store-view, .armory-view { display: none; }
     .sub-view.active, .store-view.active, .armory-view.active { display: block; }
-    .profile-card, .act-grid-card, .ch-card, .creator-card, .auto-panel, .wheel-card, .id-preview-card, .collection-value-card, .featured-bundle, .dev-card {
+    .profile-card, .act-grid-card, .ch-card, .creator-card, .auto-panel, .wheel-card, .id-preview-card, .collection-value-card, .featured-bundle, .dev-card, .status-banner, .match-card, .invite-banner {
       background: #131c2e;
       border: 1px solid #23304a;
       border-radius: 14px;
@@ -89,22 +97,152 @@
       gap: 8px;
       margin-top: 10px;
     }
-    .client-action-btn {
-      flex: 1 1 30%;
+    .client-action-btn, .riot-btn, .filter-btn, .sub-tab-btn, .store-refresh-btn, .store-link-btn, .invite-slot-btn, .leave-party-btn, .range-btn, .copy-creator-btn, .auto-activate-btn, .c-choice, .plat-btn, .modal-btn, .dev-back-btn, .bundle-price-btn, .invite-btn, .bell-btn {
       background: #1e293b;
       color: #f8fafc;
       border: 1px solid #334155;
       border-radius: 10px;
-      padding: 9px 10px;
+      padding: 9px 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .client-action-btn.dodge {
+    .riot-btn { background: #ff4655; border-color: #ff4655; color: #ffffff; }
+    .riot-btn.dark-btn { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .client-action-btn.dodge, .leave-party-btn {
       background: #451a1f;
       border-color: #f87171;
       color: #fecaca;
+      width: 100%;
+      margin-bottom: 12px;
     }
+    .client-action-btn.dodge { width: auto; flex: 1 1 30%; margin-bottom: 0; }
+    .range-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+    }
+    .mini-label, .filter-label, .history-header {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .section-desc, .store-subtitle, .toggle-desc {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 4px 0 10px 0;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      flex: 1;
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #26344f;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .search-box button {
+      background: #ff4655;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .profile-header { display: flex; gap: 12px; align-items: center; }
+    .avatar-box { position: relative; width: 56px; height: 56px; }
+    .avatar-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .level-badge {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      background: #ff4655;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .player-name { font-size: 17px; font-weight: 800; }
+    .player-name span { color: #94a3b8; font-weight: 600; }
+    .platform-tabs, .filter-row, .sub-tabs, .currency-row, .cond-choices {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .plat-btn.active, .filter-btn.active, .sub-tab-btn.active, .c-choice.active {
+      background: #ff4655;
+      border-color: #ff4655;
+      color: #fff;
+    }
+    .rank-showcase { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .rank-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gem-shape { width: 18px; height: 18px; transform: rotate(45deg); background: #a855f7; }
+    .rank-title.diamond-text { font-size: 16px; font-weight: 800; color: #c084fc; }
+    .rank-rr-big { font-size: 13px; color: #cbd5e1; font-weight: 700; }
+    .rr-progress-section { margin-top: 10px; }
+    .rr-labels { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .rr-bar-bg { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .rr-bar-fill { height: 100%; background: #ff4655; border-radius: 999px; }
+    .next-rank-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #23304a;
+      font-size: 12px;
+    }
+    .winrate-big { font-weight: 800; color: #38bdf8; }
+    .next-title { font-weight: 800; font-size: 11px; text-align: right; }
+    .next-desc { color: #94a3b8; font-size: 11px; text-align: right; }
+    .status-banner { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .status-left { display: flex; align-items: center; gap: 10px; }
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
+    .status-title { font-weight: 700; font-size: 13px; }
+    .status-sub { font-size: 11px; color: #94a3b8; }
+    .match-card { display: flex; justify-content: space-between; align-items: center; padding: 12px; }
+    .match-card.win { border-left: 4px solid #22c55e; }
+    .match-card.loss { border-left: 4px solid #ef4444; }
+    .match-left { display: flex; align-items: center; gap: 10px; }
+    .agent-badge { background: #1e293b; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .match-map { font-weight: 700; font-size: 13px; }
+    .match-score { font-size: 11px; color: #94a3b8; }
+    .match-right { text-align: right; }
+    .match-kda { font-size: 12px; font-weight: 700; }
+    .win-text { color: #4ade80; font-size: 11px; font-weight: 700; }
+    .loss-text { color: #f87171; font-size: 11px; font-weight: 700; }
     .ad-banner {
       position: fixed;
       left: 0;
@@ -225,18 +363,56 @@
     .tool-info { flex: 1; }
     .tool-title { font-weight: 700; font-size: 14px; }
     .tool-desc { font-size: 11px; color: #94a3b8; }
+    .red-bar { width: 4px; height: 14px; background: #ff4655; display: inline-block; border-radius: 2px; }
+    .gold-bar { width: 4px; height: 14px; background: #facc15; display: inline-block; border-radius: 2px; }
+    .career-header-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .store-top-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .party-status-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .party-state { font-size: 16px; font-weight: 800; }
+    .mode-pill { background: #1e293b; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .daily-header { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px 0; }
+    .party-carousel { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .member-card { min-width: 140px; background: #182235; border: 1px solid #26344f; border-radius: 12px; padding: 10px; }
+    .member-banner { font-size: 24px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .ready-badge { font-size: 9px; background: #14532d; color: #86efac; padding: 2px 6px; border-radius: 6px; }
+    .member-name { font-weight: 700; font-size: 13px; }
+    .member-tag { font-size: 11px; color: #94a3b8; }
+    .role-tag { display: inline-block; font-size: 9px; background: #1e293b; padding: 2px 6px; border-radius: 6px; margin-top: 4px; }
+    .empty-slot-box { height: 52px; display: flex; align-items: center; justify-content: center; background: #111827; border-radius: 8px; margin-bottom: 8px; }
+    .plus-diamond { font-size: 18px; color: #94a3b8; }
+    .mode-selector-box { display: flex; justify-content: space-between; align-items: center; background: #182235; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+    .mode-title { font-weight: 700; font-size: 14px; }
+    .mode-sub { font-size: 10px; color: #94a3b8; }
+    .party-option-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid #1e293b; font-size: 13px; cursor: pointer; }
+    .creator-card { display: flex; justify-content: space-between; align-items: center; }
+    .creator-title { font-size: 12px; color: #94a3b8; }
+    .creator-pseudo { font-weight: 800; font-size: 14px; }
+    .auto-header, .toggle-row, .cond-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .toggle-title { font-weight: 700; font-size: 13px; }
+    .auto-body { display: none; margin-top: 10px; }
+    .auto-body.open { display: block; }
+    .cond-box { background: #182235; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+    .friend-watch-item { padding: 6px 8px; border-radius: 8px; background: #131c2e; margin-top: 4px; font-size: 12px; cursor: pointer; }
+    .friend-watch-item.selected { border: 1px solid #ff4655; }
+    .map-pick-card { display: flex; justify-content: space-between; align-items: center; background: #182235; padding: 10px 12px; border-radius: 10px; margin-top: 8px; cursor: pointer; }
+    .modal-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+    .agents-roster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+    .roster-agent-btn { background: #182235; border: 1px solid #2a3b5c; color: #f8fafc; border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .roster-agent-btn.picked { background: #ff4655; border-color: #ff4655; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .modal-btn.ok { background: #ff4655; border-color: #ff4655; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="header-left">
-      <div class="menu-btn" onclick="toggleToolsDrawer()" style="cursor:pointer;">☰</div>
+      <div class="menu-btn" onclick="toggleToolsDrawer()">☰</div>
       <div class="logo">VAL<span>thinks</span></div>
     </div>
     <div class="header-right">
       <div class="header-rank-pill" id="header-rank-badge" onclick="switchTab('stats', document.querySelectorAll('nav.bottom-nav .nav-item')[1])">
-        <div class="mini-gem diamond" id="header-gem"></div>
+        <div class="mini-gem" id="header-gem"></div>
         <span id="header-rank-label">DIA 1</span>
       </div>
     </div>
@@ -283,13 +459,11 @@
     <!-- PAGE EN DÉVELOPPEMENT -->
     <section id="tab-dev" class="tab-content">
       <button class="dev-back-btn" onclick="goBackFromDev()">← Retour</button>
-
       <div class="dev-card">
-        <div class="dev-icon">🚧</div>
-        <div class="dev-badge" id="dev-module-name">MODULE</div>
-        <h2 class="dev-title">Sorry, l'application est en développement</h2>
-        <p class="dev-desc">Cette fonctionnalité arrive très vite dans une prochaine mise à jour de VALTHINK.</p>
-        <div class="dev-progress-bar"><div class="dev-progress-fill"></div></div>
+        <div class="dev-icon" style="font-size:28px;">🚧</div>
+        <div class="mini-label" id="dev-module-name">MODULE</div>
+        <h2 style="margin:6px 0; font-size:18px;">Sorry, l'application est en développement</h2>
+        <p class="section-desc">Cette fonctionnalité arrive très vite dans une prochaine mise à jour de VALTHINK.</p>
       </div>
     </section>
 
@@ -322,86 +496,10 @@
 
       <div class="daily-header">
         <span class="history-header" style="margin:0;">MEMBRES</span>
-        <span class="mini-label" id="party-slot-counter" style="color:#67E8F9;">1 / 5</span>
-      </div>
-
-      <div class="party-carousel" id="party-members-list">
-        <div class="member-card active">
-          <div class="member-banner">🌆<span class="ready-badge">PRÊT</span></div>
-          <div class="member-info">
-            <div class="member-name" id="party-leader-name">Héraclès</div>
-            <div class="member-tag" id="party-leader-tag">#mommy</div>
-            <div class="member-roles">
-              <span class="role-tag">TOI</span>
-              <span class="role-tag owner">PROPRIÉTAIRE</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="member-card empty">
-          <div class="empty-slot-box"><div class="plus-diamond">+</div></div>
-          <div class="member-info">
-            <div class="member-name">Place libre</div>
-            <button class="invite-slot-btn" onclick="inviteFriend()">INVITER</button>
-          </div>
-        </div>
-
-        <div class="member-card empty">
-          <div class="empty-slot-box"><div class="plus-diamond">+</div></div>
-          <div class="member-info">
-            <div class="member-name">Place libre</div>
-            <button class="invite-slot-btn" onclick="inviteFriend()">INVITER</button>
-          </div>
-        </div>
-      </div>
-      <div class="section-desc" style="margin:8px 0 12px 0;">Balaye pour voir ton groupe et inviter des amis</div>
-
-      <button class="leave-party-btn" onclick="leaveParty()">QUITTER LE GROUPE</button>
-
-      <div class="profile-card" style="padding:14px;">
-        <div class="mini-label" style="margin-bottom:8px;">MODE DE JEU</div>
-        <div class="mode-selector-box" onclick="cycleGameMode()">
-          <div>
-            <div class="mode-title" id="selected-mode-name">Unrated</div>
-            <div class="mode-sub">CHOISIS UNE FILE</div>
-          </div>
-          <span class="skin-arrow">›</span>
-        </div>
-      </div>
-
-      <button class="range-btn" onclick="launchRangeMode()">
-        <span>ENTRER DANS LE RANGE</span>
-        <span>🎯</span>
-      </button>
-
-      <div class="profile-card" style="padding:0; overflow:hidden;">
-        <div class="party-option-row" onclick="alert('Code du groupe : VAL-8492')">
-          <span>CODE DU GROUPE</span>
-          <span>💬</span>
-        </div>
-        <div class="party-option-row" style="border:none;">
-          <span>GROUPE FERMÉ</span>
-          <input type="checkbox" class="val-switch" checked onchange="document.getElementById('party-privacy-text').innerText = this.checked ? 'CLOSED' : 'OPEN'">
-        </div>
-      </div>
-
-      <button class="riot-btn" style="margin-bottom:14px;" onclick="inviteFriend()">INVITER</button>
-
-      <div class="creator-card">
-        <div>
-          <div class="creator-title">Envie de jouer avec le développeur ?</div>
-          <div class="creator-pseudo">Vanitas TikTok <span>#ego</span></div>
-        </div>
-        <button class="copy-creator-btn" onclick="copyCode(this, 'Vanitas TikTok#ego')">COPIER</button>
-      </div>
-      <div class="profile-card" style="padding:14px;">
-        <div class="daily-header" style="margin-bottom:4px;">
-          <span class="act-title" style="font-size:12px;">FILE • <span id="queue-status-text" style="color:#FF4655;">INACTIF</span></span>
-        </div>
-        <div class="section-desc" style="margin-bottom:10px
-    <!-- ONGLET 2 : CARRIÈRE -->
+        <span class="mini-label" id
+              <!-- ONGLET 2 : CARRIÈRE -->
     <section id="tab-career" class="tab-content">
-      <div class="career-header-title"><span class="gold-bar"></span> CARRIÈRE <span class="loaded-tag" id="career-loaded-tag">[2 PARTIES]</span></div>
+      <div class="career-header-title"><span class="gold-bar"></span> CARRIÈRE <span class="mini-label" id="career-loaded-tag" style="margin:0;">[2 PARTIES]</span></div>
 
       <div class="filter-label">PLATEFORME</div>
       <div class="filter-row">
@@ -411,18 +509,14 @@
       </div>
 
       <div class="act-grid-card">
-        <div class="act-top">
-          <div class="act-title"><span class="gold-bar"></span> PERFORMANCE DE L'ACTE</div>
-          <span class="live-badge">EN DIRECT</span>
+        <div class="party-status-row">
+          <div class="career-header-title" style="margin:0; font-size:14px;"><span class="gold-bar"></span> PERFORMANCE DE L'ACTE</div>
+          <span class="ready-badge">EN DIRECT</span>
         </div>
-        <div class="act-big-stats">
-          <div><div class="mini-label">[VICTOIRES]</div><div class="big-cyan" id="career-wr">50%</div></div>
-          <div><div class="mini-label">[K/D]</div><div class="big-gold" id="career-kd">0,85</div></div>
-          <div><div class="mini-label">[MOY. PS]</div><div class="big-white" id="career-acs">196</div></div>
-        </div>
-        <div class="mini-label" style="margin-top:10px;">[FORME RÉCENTE]</div>
-        <div class="form-bars" id="career-form-bars">
-          <span class="f-win"></span><span class="f-win"></span><span class="f-loss"></span><span class="f-loss"></span><span class="f-win"></span>
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <div><div class="mini-label">[VICTOIRES]</div><div id="career-wr" style="font-size:18px; font-weight:800; color:#38bdf8;">50%</div></div>
+          <div><div class="mini-label">[K/D]</div><div id="career-kd" style="font-size:18px; font-weight:800; color:#facc15;">0,85</div></div>
+          <div><div class="mini-label">[MOY. PS]</div><div id="career-acs" style="font-size:18px; font-weight:800;">196</div></div>
         </div>
       </div>
 
@@ -443,21 +537,17 @@
 
       <div id="sub-analyses" class="sub-view">
         <div class="profile-card">
-          <div class="mini-label" style="margin-bottom:8px;">COURBE RATIO K/D</div>
-          <svg viewBox="0 0 300 80" class="kd-chart"><path d="M 10 60 Q 60 20, 110 55 T 210 65 T 290 25" fill="none" stroke="#FACC15" stroke-width="3"/></svg>
-        </div>
-        <div class="profile-card">
-          <div class="act-title" style="margin-bottom:8px;"><span class="gold-bar"></span> TOP 3 RÉGIONAL</div>
-          <div class="top-row"><span>01 ENVY Goty#Haze</span><span>1105 RR</span></div>
-          <div class="top-row"><span>02 deezk#777</span><span>1013 RR</span></div>
-          <div class="top-row"><span>03 Elec5s#6863</span><span>1004 RR</span></div>
+          <div class="mini-label" style="margin-bottom:8px;">TOP 3 RÉGIONAL</div>
+          <div class="party-status-row" style="margin-bottom:6px;"><span>01 ENVY Goty#Haze</span><span>1105 RR</span></div>
+          <div class="party-status-row" style="margin-bottom:6px;"><span>02 deezk#777</span><span>1013 RR</span></div>
+          <div class="party-status-row"><span>03 Elec5s#6863</span><span>1004 RR</span></div>
         </div>
       </div>
 
       <div id="sub-coach" class="sub-view">
         <div class="profile-card">
-          <div class="coach-tip good">🎯 <strong>Précision d'élite (42,5% HS) :</strong> Très bon taux de tirs à la tête.</div>
-          <div class="coach-tip warn">🛡️ <strong>Survie (0,85 K/D) :</strong> Joue davantage avec tes alliés pour échanger les kills.</div>
+          <p class="section-desc" style="color:#f8fafc;">🎯 <strong>Précision :</strong> Maintiens ton placement de viseur au niveau de la tête.</p>
+          <p class="section-desc" style="color:#f8fafc; margin-bottom:0;">🛡️ <strong>Survie :</strong> Joue davantage avec tes alliés pour échanger les kills.</p>
         </div>
       </div>
     </section>
@@ -469,39 +559,31 @@
           <div class="career-header-title" style="margin-bottom:2px;"><span class="red-bar"></span> BOUTIQUE</div>
           <div class="store-subtitle" id="store-player-subtitle">TA ROTATION PERSONNELLE</div>
         </div>
-        <div class="store-header-actions">
+        <div style="display:flex; gap:6px;">
           <button class="store-link-btn" onclick="alert('Historique synchronisé avec le compte.')">HISTORIQUE</button>
-          <button class="store-refresh-btn" onclick="refreshStore(this)">↻ Actualiser</button>
+          <button class="store-refresh-btn" onclick="refreshAllData(this)">↻ Actualiser</button>
         </div>
       </div>
 
       <div class="currency-row">
-        <div class="currency-pill"><span class="curr-label"><span class="curr-dot vp">V</span> VP</span><span class="curr-val" id="val-vp">49</span></div>
-        <div class="currency-pill"><span class="curr-label"><span class="curr-dot rp">R</span> RP</span><span class="curr-val" id="val-rp">5</span></div>
-        <div class="currency-pill"><span class="curr-label"><span class="curr-dot kc">◈</span> KC</span><span class="curr-val" id="val-kc">5 561</span></div>
+        <div class="mode-pill">VP : <span id="val-vp">49</span></div>
+        <div class="mode-pill">RP : <span id="val-rp">5</span></div>
+        <div class="mode-pill">KC : <span id="val-kc">5 561</span></div>
       </div>
 
       <div class="featured-bundle">
-        <div class="bundle-badge-top">
-          <span class="bundle-tag">COLLECTION À LA UNE</span>
-          <span class="bundle-timer">Se termine dans 26j 10h</span>
+        <div class="party-status-row">
+          <span class="mini-label" style="color:#ff4655;">COLLECTION À LA UNE</span>
+          <span class="mini-label">26j 10h</span>
         </div>
-        <div class="bundle-visual">
-          <div class="bundle-glow"></div>
-          <div class="bundle-weapon-art">⚡🔫</div>
-        </div>
-        <div class="bundle-footer">
+        <div style="font-size:26px; text-align:center; padding:12px 0;">⚡🔫</div>
+        <div class="party-status-row" style="align-items:center;">
           <div>
-            <div class="bundle-name">PRIME // 2.0</div>
-            <div class="bundle-items-count">8 OBJETS INCLUS</div>
+            <div style="font-weight:800; font-size:15px;">PRIME // 2.0</div>
+            <div class="section-desc" style="margin:0;">8 OBJETS INCLUS</div>
           </div>
           <button class="bundle-price-btn" onclick="alert('Pack PRIME : 7 100 VP')">7 100 VP →</button>
         </div>
-      </div>
-
-      <div class="wishlist-bar">
-        <span class="wishlist-title">🔔 Alertes skins surveillés</span>
-        <span class="wishlist-count" id="wishlist-counter">0 / 3</span>
       </div>
 
       <div class="sub-tabs">
@@ -511,58 +593,33 @@
       </div>
 
       <div id="store-daily" class="store-view active">
-        <div class="daily-header">
-          <span class="history-header" style="margin:0;">OFFRES DU JOUR</span>
-          <span class="countdown-box" id="store-countdown">04h 11m 11s</span>
-        </div>
-
-        <div class="skins-grid" id="daily-offers-grid">
-          <div class="skin-card deluxe">
-            <div class="skin-card-top"><span class="rarity-tag deluxe">DELUXE</span><button class="bell-btn" onclick="toggleWishlist(this)">🔔</button></div>
-            <div class="skin-art">🔫</div>
-            <div class="skin-title">TEAM ACE FRENZY</div>
-            <div class="skin-price-row"><span class="skin-vp">1 275 VP</span><span class="skin-arrow">→</span></div>
-            <div class="skin-euro">Est. ~14,97 € • Europe</div>
+        <div id="daily-offers-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;">
+          <div class="profile-card" style="margin:0;">
+            <div class="mini-label">DELUXE</div>
+            <div style="font-size:22px; margin:6px 0;">🔫</div>
+            <div style="font-weight:700; font-size:13px;">TEAM ACE FRENZY</div>
+            <div class="section-desc" style="margin:4px 0 0 0;">1 275 VP</div>
           </div>
-
-          <div class="skin-card exclusive">
-            <div class="skin-card-top"><span class="rarity-tag exclusive">EXCLUSIVE</span><button class="bell-btn" onclick="toggleWishlist(this)">🔔</button></div>
-            <div class="skin-art">🗡️</div>
-            <div class="skin-title">BLACK.MARKET BUTTERFLY</div>
-            <div class="skin-price-row"><span class="skin-vp">3 550 VP</span><span class="skin-arrow">→</span></div>
-            <div class="skin-euro">Est. ~34,99 € • Europe</div>
-          </div>
-
-          <div class="skin-card exclusive">
-            <div class="skin-card-top"><span class="rarity-tag exclusive">EXCLUSIVE</span><button class="bell-btn" onclick="toggleWishlist(this)">🔔</button></div>
-            <div class="skin-art">🔪</div>
-            <div class="skin-title">MAGEPUNK SPARKSWITCH</div>
-            <div class="skin-price-row"><span class="skin-vp">4 350 VP</span><span class="skin-arrow">→</span></div>
-            <div class="skin-euro">Est. ~44,93 € • Europe</div>
-          </div>
-
-          <div class="skin-card premium">
-            <div class="skin-card-top"><span class="rarity-tag premium">PREMIUM</span><button class="bell-btn" onclick="toggleWishlist(this)">🔔</button></div>
-            <div class="skin-art">❄️</div>
-            <div class="skin-title">CRYOSTASIS BULLDOG</div>
-            <div class="skin-price-row"><span class="skin-vp">1 775 VP</span><span class="skin-arrow">→</span></div>
-            <div class="skin-euro">Est. ~19,96 € • Europe</div>
+          <div class="profile-card" style="margin:0;">
+            <div class="mini-label">EXCLUSIVE</div>
+            <div style="font-size:22px; margin:6px 0;">🗡️</div>
+            <div style="font-weight:700; font-size:13px;">BLACK.MARKET BUTTERFLY</div>
+            <div class="section-desc" style="margin:4px 0 0 0;">3 550 VP</div>
           </div>
         </div>
       </div>
 
       <div id="store-packs" class="store-view">
         <div class="profile-card">
-          <div class="act-title" style="margin-bottom:8px;"><span class="gold-bar"></span> PACK PRIME // 2.0</div>
-          <p class="section-desc">Inclut Vandal, Phantom, Classic, Spectre, Karambit + Carte et Porte-bonheur.</p>
-          <button class="riot-btn" onclick="alert('Pack PRIME : 7 100 VP')">Inspecter les 8 objets (7 100 VP)</button>
+          <div style="font-weight:800; margin-bottom:6px;">PACK PRIME // 2.0</div>
+          <p class="section-desc">Inclut Vandal, Phantom, Classic, Spectre et Karambit.</p>
         </div>
       </div>
 
       <div id="store-accessories" class="store-view">
         <div class="profile-card">
-          <div class="act-title" style="margin-bottom:8px;"><span class="gold-bar"></span> BOUTIQUE KINGDOM CREDITS</div>
-          <p class="section-desc">Tes crédits permettent de débloquer des cartes de joueur, graffitis et titres.</p>
+          <div style="font-weight:800; margin-bottom:6px;">BOUTIQUE KINGDOM CREDITS</div>
+          <p class="section-desc">Cartes de joueur, graffitis et titres disponibles.</p>
         </div>
       </div>
     </section>
@@ -577,139 +634,66 @@
         <button class="store-refresh-btn" onclick="refreshAllData(this)">↻ Actualiser</button>
       </div>
 
-      <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchArmorySub('weapons', this)">ARMES</button>
-        <button class="sub-tab-btn" onclick="switchArmorySub('sprays', this)">SPRAYS</button>
-        <button class="sub-tab-btn" onclick="switchArmorySub('identite', this)">IDENTITÉ</button>
-      </div>
-
       <div id="armory-weapons" class="armory-view active">
-        <p class="section-desc" style="margin-bottom:12px;">Choisis une arme pour inspecter ou changer ton skin équipé.</p>
-
-        <div class="armory-cat"><span class="red-bar"></span> ARMES DE POING</div>
-        <div class="skins-grid">
-          <div class="weapon-card" data-weapon="Classic" onclick="inspectWeapon('Classic')"><div class="w-type">CLASSIC</div><div class="w-art">🔫</div><div class="w-skin" id="equipped-skin-Classic">Verdant Cafe Classic</div></div>
-          <div class="weapon-card" data-weapon="Shorty" onclick="inspectWeapon('Shorty')"><div class="w-type">SHORTY</div><div class="w-art">🔫</div><div class="w-skin" id="equipped-skin-Shorty">Keepsake Shorty</div></div>
-          <div class="weapon-card" data-weapon="Frenzy" onclick="inspectWeapon('Frenzy')"><div class="w-type">FRENZY</div><div class="w-art">🔫</div><div class="w-skin" id="equipped-skin-Frenzy">Montage Frenzy</div></div>
-          <div class="weapon-card" data-weapon="Ghost" onclick="inspectWeapon('Ghost')"><div class="w-type">GHOST</div><div class="w-art">🔫</div><div class="w-skin" id="equipped-skin-Ghost">Mystbloom Ghost</div></div>
-          <div class="weapon-card" data-weapon="Bandit" onclick="inspectWeapon('Bandit')"><div class="w-type">BANDIT</div><div class="w-art">🔫</div><div class="w-skin" id="equipped-skin-Bandit">Soulburst Bandit</div></div>
-          <div class="weapon-card random" data-weapon="Sheriff" onclick="inspectWeapon('Sheriff')"><div class="w-type">SHERIFF</div><div class="w-art">🔀</div><div class="w-skin" id="equipped-skin-Sheriff">Random Favorite Skin</div></div>
-        </div>
-
-        <div class="armory-cat"><span class="red-bar"></span> MITRAILLETTES</div>
-        <div class="skins-grid">
-          <div class="weapon-card" data-weapon="Stinger" onclick="inspectWeapon('Stinger')"><div class="w-type">STINGER</div><div class="w-art">⚡</div><div class="w-skin" id="equipped-skin-Stinger">Verdant Cafe Stinger</div></div>
-          <div class="weapon-card" data-weapon="Spectre" onclick="inspectWeapon('Spectre')"><div class="w-type">SPECTRE</div><div class="w-art">⚡</div><div class="w-skin" id="equipped-skin-Spectre">Sky Reaper Spectre</div></div>
-        </div>
-
-        <div class="armory-cat"><span class="red-bar"></span> FUSILS</div>
-        <div class="skins-grid">
-          <div class="weapon-card" data-weapon="Bulldog" onclick="inspectWeapon('Bulldog')"><div class="w-type">BULLDOG</div><div class="w-art">🎯</div><div class="w-skin" id="equipped-skin-Bulldog">Intertwine Bulldog</div></div>
-          <div class="weapon-card" data-weapon="Guardian" onclick="inspectWeapon('Guardian')"><div class="w-type">GUARDIAN</div><div class="w-art">🎯</div><div class="w-skin" id="equipped-skin-Guardian">VALORANT GO! Vol. 1</div></div>
-          <div class="weapon-card" data-weapon="Warden" onclick="inspectWeapon('Warden')"><div class="w-type">WARDEN</div><div class="w-art">🎯</div><div class="w-skin" id="equipped-skin-Warden">Datalink Warden</div></div>
-          <div class="weapon-card" data-weapon="Phantom" onclick="inspectWeapon('Phantom')"><div class="w-type">PHANTOM</div><div class="w-art">🎯</div><div class="w-skin" id="equipped-skin-Phantom">Helix Phantom</div></div>
-          <div class="weapon-card random" data-weapon="Vandal" onclick="inspectWeapon('Vandal')"><div class="w-type">VANDAL</div><div class="w-art">🔀</div><div class="w-skin" id="equipped-skin-Vandal">Random Favorite Skin</div></div>
-        </div>
-
-        <div class="armory-cat"><span class="red-bar"></span> FUSILS DE PRÉCISION</div>
-        <div class="skins-grid">
-          <div class="weapon-card" data-weapon="Marshal" onclick="inspectWeapon('Marshal')"><div class="w-type">MARSHAL</div><div class="w-art">🔭</div><div class="w-skin" id="equipped-skin-Marshal">Last Stop Marshal</div></div>
-          <div class="weapon-card" data-weapon="Outlaw" onclick="inspectWeapon('Outlaw')"><div class="w-type">OUTLAW</div><div class="w-art">🔭</div><div class="w-skin" id="equipped-skin-Outlaw">Gourmand Outlaw</div></div>
-          <div class="weapon-card" data-weapon="Operator" onclick="inspectWeapon('Operator')"><div class="w-type">OPERATOR</div><div class="w-art">🐉</div><div class="w-skin" id="equipped-skin-Operator">Elderflame Operator</div></div>
-        </div>
-
-        <div class="armory-cat"><span class="red-bar"></span> FUSILS À POMPE</div>
-        <div class="skins-grid">
-          <div class="weapon-card" data-weapon="Bucky" onclick="inspectWeapon('Bucky')"><div class="w-type">BUCKY</div><div class="w-art">💥</div><div class="w-skin" id="equipped-skin-Bucky">Sky Reaper Bucky</div></div>
-          <div class="weapon-card" data-weapon="Judge" onclick="inspectWeapon('Judge')"><div class="w-type">JUDGE</div><div class="w-art">💥</div><div class="w-skin" id="equipped-skin-Judge">Datalink Judge</div></div>
-        </div>
-
-        <div class="armory-cat"><span class="red-bar"></span> MITRAILLEUSES</div>
-        <div class="skins-grid">
-          <div class="weapon-card" data-weapon="Ares" onclick="inspectWeapon('Ares')"><div class="w-type">ARES</div><div class="w-art">🔥</div><div class="w-skin" id="equipped-skin-Ares">Gourmand Ares</div></div>
-          <div class="weapon-card" data-weapon="Odin" onclick="inspectWeapon('Odin')"><div class="w-type">ODIN</div><div class="w-art">🔥</div><div class="w-skin" id="equipped-skin-Odin">Keepsake Odin</div></div>
-        </div>
-
-        <div class="armory-cat"><span class="red-bar"></span> CORPS À CORPS</div>
-        <div class="skins-grid">
-          <div class="weapon-card melee" data-weapon="Melee" onclick="inspectWeapon('Melee')"><div class="w-type">MELEE</div><div class="w-art">⚔️</div><div class="w-skin" id="equipped-skin-Melee">RGX 11z Pro Blade</div></div>
-        </div>
-
-        <div class="collection-value-card">
-          <div class="cv-label">VALEUR DE LA COLLECTION</div>
-          <div class="cv-row">
-            <div class="cv-vp" id="collection-vp">41 300 <span>VP</span></div>
-            <div class="cv-euro" id="collection-euro">≈ 379,92 €</div>
+        <p class="section-desc">Choisis une arme pour inspecter ou changer ton skin équipé.</p>
+        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;">
+          <div class="profile-card" style="margin:0; cursor:pointer;" onclick="inspectWeapon('Vandal')">
+            <div class="mini-label">VANDAL</div>
+            <div style="font-size:20px; margin:4px 0;">🔀</div>
+            <div style="font-weight:700; font-size:12px;" id="equipped-skin-Vandal">Random Favorite Skin</div>
           </div>
-          <div class="cv-owned" id="collection-owned-count">6 skins actifs dans le compte</div>
+          <div class="profile-card" style="margin:0; cursor:pointer;" onclick="inspectWeapon('Phantom')">
+            <div class="mini-label">PHANTOM</div>
+            <div style="font-size:20px; margin:4px 0;">🎯</div>
+            <div style="font-weight:700; font-size:12px;" id="equipped-skin-Phantom">Helix Phantom</div>
+          </div>
+          <div class="profile-card" style="margin:0; cursor:pointer;" onclick="inspectWeapon('Operator')">
+            <div class="mini-label">OPERATOR</div>
+            <div style="font-size:20px; margin:4px 0;">🐉</div>
+            <div style="font-weight:700; font-size:12px;" id="equipped-skin-Operator">Elderflame Operator</div>
+          </div>
+          <div class="profile-card" style="margin:0; cursor:pointer;" onclick="inspectWeapon('Melee')">
+            <div class="mini-label">MELEE</div>
+            <div style="font-size:20px; margin:4px 0;">⚔️</div>
+            <div style="font-weight:700; font-size:12px;" id="equipped-skin-Melee">RGX 11z Pro Blade</div>
+          </div>
+        </div>
+        <div class="collection-value-card" style="margin-top:12px;">
+          <div class="mini-label">VALEUR DE LA COLLECTION</div>
+          <div style="font-weight:800; font-size:16px;">41 300 VP • ≈ 379,92 €</div>
+          <div class="section-desc" id="collection-owned-count" style="margin:4px 0 0 0;">6 skins actifs dans le compte</div>
         </div>
       </div>
+    </section>
 
-      <div id="armory-sprays" class="armory-view">
-        <div class="invite-banner">
-          <div>
-            <div class="invite-title">INVITATION DE GROUPE</div>
-            <div class="invite-desc">Héraclès <span>#mommy</span> t'a invité</div>
-          </div>
-          <button class="invite-btn" onclick="alert('Invitation acceptée !')">VOIR</button>
-        </div>
+    <!-- ONGLET 5 : VISEURS PRO -->
+    <section id="tab-crosshairs" class="tab-content">
+      <div class="history-header" style="margin-top:0;">CATALOGUE VISEURS PRO</div>
+      <div class="ch-card">
+        <div style="font-weight:800; font-size:15px;">TenZ <span class="mini-label" style="display:inline;">SEN</span></div>
+        <div class="section-desc">Croix Cyan • Précision maximale</div>
+        <button class="riot-btn dark-btn" onclick="copyCode(this, '0;s;1;P;c;5;h;0;m;1;0l;4;0o;2;0a;1;0f;0;1b;0')">📋 Copier le code</button>
+      </div>
+      <div class="ch-card">
+        <div style="font-weight:800; font-size:15px;">Demon1 <span class="mini-label" style="display:inline;">NRG</span></div>
+        <div class="section-desc">Point Blanc • Idéal One-Tap</div>
+        <button class="riot-btn dark-btn" onclick="copyCode(this, '0;s;1;P;o;1;d;1;f;0;0b;0;1b;0')">📋 Copier le code</button>
+      </div>
+    </section>
 
-        <div class="wheel-card">
-          <div class="wheel-grid">
-            <div class="wheel-slot active" onclick="selectSpraySlot(1, 'Bunny Hop Spray', '🐰', this)"><span>1</span>🐰</div>
-            <div class="wheel-slot" onclick="selectSpraySlot(2, 'Raze Boom Spray', '💣', this)"><span>2</span>💣</div>
-            <div class="wheel-slot" onclick="selectSpraySlot(3, 'Chill Cat Spray', '🐱', this)"><span>3</span>🐱</div>
-            <div class="wheel-slot" onclick="selectSpraySlot(4, 'Good Boy Spray', '🐶', this)"><span>4</span>🐶</div>
-          </div>
-          <div class="wheel-preview">
-            <div class="mini-label">CHOISIS UN EMPLACEMENT</div>
-            <div class="wheel-slot-title" id="slot-title">EMPLACEMENT 1</div>
-            <div class="wheel-big-icon" id="slot-icon">🐰</div>
-            <div class="wheel-spray-name" id="slot-name">BUNNY HOP SPRAY</div>
-          </div>
-        </div>
-
-        <div class="search-box" style="margin-bottom:10px;">
-          <input type="text" id="spray-search" onkeyup="filterSprays()" placeholder="Rechercher dans tes graffitis...">
-        </div>
-
-        <div class="sub-tabs">
-          <button class="sub-tab-btn active" onclick="selectGroupBtn(this, '#armory-sprays .sub-tab-btn')">TOUS (122)</button>
-          <button class="sub-tab-btn" onclick="selectGroupBtn(this, '#armory-sprays .sub-tab-btn')">DANS LA ROUE (4)</button>
-        </div>
-
-        <div class="sprays-grid" id="sprays-list">
-          <div class="spray-card" onclick="equipSpray('11 - 11 Spray', '1️⃣')"><div class="spray-art">1️⃣</div><div class="spray-name">11 - 11 Spray</div></div>
-          <div class="spray-card" onclick="equipSpray('Abilities Dont Kill', '🧪')"><div class="spray-art">🧪</div><div class="spray-name">Abilities Dont Kill</div></div>
-          <div class="spray-card" onclick="equipSpray('Acorn Ops Spray', '🐿️')"><div class="spray-art">🐿️</div><div class="spray-name">Acorn Ops Spray</div></div>
-          <div class="spray-card" onclick="equipSpray('Aeris Flex', '💠')"><div class="spray-art">💠</div><div class="spray-name">Aeris Flex</div></div>
-          <div class="spray-card" onclick="equipSpray('Agent of Chaos', '🤖')"><div class="spray-art">🤖</div><div class="spray-name">Agent of Chaos</div></div>
-          <div class="spray-card" onclick="equipSpray('Agent On Route', '🧔')"><div class="spray-art">🧔</div><div class="spray-name">Agent On Route</div></div>
+    <!-- ONGLET 6 : PARAMÈTRES -->
+    <section id="tab-settings" class="tab-content">
+      <div class="profile-card">
+        <div class="mini-label">COMPTE &amp; CONNEXION RIOT GAMES</div>
+        <p class="section-desc" id="settings-session-info">Statut : Non connecté • Aucun token en session.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="riot-btn" id="settings-riot-login-btn" onclick="openAuthPortal()">🎮 Se connecter à Riot Games</button>
+          <button class="riot-btn dark-btn" onclick="toggleTempBanTest()">🧪 Simuler / Lever ban temporaire</button>
         </div>
       </div>
-
-      <div id="armory-identite" class="armory-view">
-        <div class="id-preview-card">
-          <div class="id-banner-art">🌆</div>
-          <div class="id-preview-info">
-            <div class="mini-label" style="color:#FF4655;">APERÇU CARTE</div>
-            <div class="id-card-title" id="equipped-card-name">DRAG PATH CARD</div>
-            <div class="id-player-title">AURA</div>
-            <div class="id-badges">
-              <span class="id-badge" id="badge-level">NIVEAU MASQUÉ</span>
-              <span class="id-badge" id="badge-rank">RANG D'ACTE</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="profile-card" style="padding:12px 14px;">
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-title">Afficher le niveau du compte</div>
-              <div class="toggle-desc">Visible sur ta carte de joueur</div>
-            </div>
-            <input type="checkbo
-                <!-- MENU LATÉRAL OUTILS -->
+    </section>
+  </main>
+  <!-- MENU LATÉRAL OUTILS -->
   <div class="drawer-overlay" id="tools-drawer" onclick="if(event.target === this) toggleToolsDrawer()">
     <div class="drawer-panel">
       <div class="drawer-header">
@@ -720,48 +704,48 @@
       <div class="mini-label" style="margin: 14px 0 8px 0;">GAMEPLAY</div>
 
       <div class="tool-card" onclick="openTool('Wiki')">
-        <div class="tool-hex">📖</div>
+        <div>📖</div>
         <div class="tool-info">
           <div class="tool-title">Wiki</div>
           <div class="tool-desc">Base de données de renseignements tactiques</div>
         </div>
-        <span class="skin-arrow">›</span>
+        <span>›</span>
       </div>
 
       <div class="tool-card" onclick="openTool('Playbook')">
-        <div class="tool-hex">♟️</div>
+        <div>♟️</div>
         <div class="tool-info">
           <div class="tool-title">Playbook</div>
           <div class="tool-desc">Révise, entraîne-toi et planifie ta session</div>
         </div>
-        <span class="skin-arrow">›</span>
+        <span>›</span>
       </div>
 
       <div class="tool-card" onclick="openTool('Règles non écrites')">
-        <div class="tool-hex">⚖️</div>
+        <div>⚖️</div>
         <div class="tool-info">
           <div class="tool-title">Règles non écrites</div>
           <div class="tool-desc">Comment le matchmaking, les rangs et les scores fonctionnent</div>
         </div>
-        <span class="skin-arrow">›</span>
+        <span>›</span>
       </div>
 
       <div class="tool-card" onclick="openTool('Lineups')">
-        <div class="tool-hex">🎯</div>
+        <div>🎯</div>
         <div class="tool-info">
           <div class="tool-title">Lineups</div>
           <div class="tool-desc">Lancers de compétences pour chaque carte et agent</div>
         </div>
-        <span class="skin-arrow">›</span>
+        <span>›</span>
       </div>
 
       <div class="tool-card" onclick="toggleToolsDrawer(); switchTab('crosshairs', document.querySelectorAll('nav.bottom-nav .nav-item')[5])">
-        <div class="tool-hex">⊕</div>
+        <div>⊕</div>
         <div class="tool-info">
           <div class="tool-title">Bibliothèque de réticules</div>
           <div class="tool-desc">Viseurs des joueurs pros prêts à copier</div>
         </div>
-        <span class="skin-arrow">›</span>
+        <span>›</span>
       </div>
     </div>
   </div>
@@ -772,412 +756,35 @@
 
   <nav class="bottom-nav">
     <button class="nav-item" onclick="switchTab('party', this)">
-      <span class="nav-icon">👥</span>
+      <span>👥</span>
       <span>Groupe</span>
     </button>
     <button class="nav-item active" onclick="switchTab('stats', this)">
-      <span class="nav-icon">📊</span>
+      <span>📊</span>
       <span>Stats</span>
     </button>
     <button class="nav-item" onclick="switchTab('career', this)">
-      <span class="nav-icon">🏆</span>
+      <span>🏆</span>
       <span>Carrière</span>
     </button>
     <button class="nav-item" onclick="switchTab('store', this)">
-      <span class="nav-icon">🛒</span>
+      <span>🛒</span>
       <span>Boutique</span>
     </button>
     <button class="nav-item" onclick="switchTab('armory', this)">
-      <span class="nav-icon">🎒</span>
+      <span>🎒</span>
       <span>Armurerie</span>
     </button>
     <button class="nav-item" onclick="switchTab('crosshairs', this)">
-      <span class="nav-icon">🎯</span>
+      <span>🎯</span>
       <span>Viseurs</span>
     </button>
     <button class="nav-item" onclick="switchTab('settings', this)">
-      <span class="nav-icon">⚙️</span>
+      <span>⚙️</span>
       <span>Paramètres</span>
     </button>
   </nav>
 
   <script src="script.js"></script>
-  <script>
-    (function () {
-      var STORAGE_KEY = 'valthinks_state_v1';
-      var BACKEND_ENDPOINT = '';
-
-      var appState = {
-        connected: false,
-        riotId: 'Héraclès#mommy',
-        rank: 'DIAMANT 1',
-        shortRank: 'DIA 1',
-        rr: 68,
-        level: 142,
-        winrate: '56,2 % DE VICTOIRES',
-        token: '',
-        customMessage: 'Connecte ton compte depuis Paramètres pour charger ton profil réel.',
-        tempBan: null,
-        inQueue: false,
-        inMatch: false,
-        partyMembers: [
-          { name: 'Héraclès', tag: '#mommy', ready: true, owner: true }
-        ],
-        equippedSkins: {
-          Classic: 'Verdant Cafe Classic',
-          Shorty: 'Keepsake Shorty',
-          Frenzy: 'Montage Frenzy',
-          Ghost: 'Mystbloom Ghost',
-          Bandit: 'Soulburst Bandit',
-          Sheriff: 'Random Favorite Skin',
-          Stinger: 'Verdant Cafe Stinger',
-          Spectre: 'Sky Reaper Spectre',
-          Bulldog: 'Intertwine Bulldog',
-          Guardian: 'VALORANT GO! Vol. 1',
-          Warden: 'Datalink Warden',
-          Phantom: 'Helix Phantom',
-          Vandal: 'Random Favorite Skin',
-          Marshal: 'Last Stop Marshal',
-          Outlaw: 'Gourmand Outlaw',
-          Operator: 'Elderflame Operator',
-          Bucky: 'Sky Reaper Bucky',
-          Judge: 'Datalink Judge',
-          Ares: 'Gourmand Ares',
-          Odin: 'Keepsake Odin',
-          Melee: 'RGX 11z Pro Blade'
-        },
-        ownedSkinsCatalog: [
-          'RGX 11z Pro Blade', 'Elderflame Operator', 'Helix Phantom',
-          'Mystbloom Ghost', 'Black.Market Butterfly', 'Prime Vandal'
-        ],
-        matches: [
-          { agent: 'JETT', map: 'Ascent', score: '13 - 7 • MVP', kda: '24 / 12 / 5', rrText: '+22 RR', win: true, kdNum: 2.0, acs: 268 },
-          { agent: 'REYNA', map: 'Haven', score: '10 - 13', kda: '19 / 17 / 4', rrText: '-16 RR', win: false, kdNum: 1.12, acs: 204 }
-        ]
-      };
-
-      function loadSavedState() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            appState = Object.assign({}, appState, parsed, {
-              token: '',
-              equippedSkins: Object.assign({}, appState.equippedSkins, parsed.equippedSkins || {})
-            });
-          }
-        } catch (e) {}
-      }
-
-      function persistState() {
-        try {
-          var safeCopy = Object.assign({}, appState, { token: '' });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(safeCopy));
-        } catch (e) {}
-      }
-
-      function sendClientAction(actionName, payload) {
-        if (!BACKEND_ENDPOINT || BACKEND_ENDPOINT.indexOf('https://') !== 0) {
-          return Promise.resolve({ mode: 'local', action: actionName, hasToken: Boolean(appState.token) });
-        }
-        return fetch(BACKEND_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: actionName,
-            riotId: appState.riotId,
-            token: appState.token || null,
-            payload: payload || {}
-          })
-        }).then(function (res) { return res.json(); }).catch(function () {
-          return { mode: 'local-fallback', action: actionName };
-        });
-      }
-
-      function splitRiotId(idText) {
-        var clean = (idText || 'Joueur#EUW').trim();
-        var parts = clean.split('#');
-        return {
-          name: parts[0] || 'Joueur',
-          tag: '#' + (parts[1] || 'EUW')
-        };
-      }
-
-      function renderApp() {
-        var idParts = splitRiotId(appState.riotId);
-        var nameEl = document.getElementById('display-name');
-        if (nameEl) nameEl.innerHTML = idParts.name + ' <span>' + idParts.tag + '</span>';
-
-        var lvlEl = document.getElementById('display-level');
-        if (lvlEl) lvlEl.textContent = appState.level;
-
-        var msgEl = document.getElementById('player-custom-msg');
-        if (msgEl) msgEl.textContent = appState.customMessage;
-
-        var rankEl = document.getElementById('display-rank');
-        if (rankEl) rankEl.textContent = appState.rank;
-
-        var headerRankEl = document.getElementById('header-rank-label');
-        if (headerRankEl) headerRankEl.textContent = appState.shortRank || appState.rank.slice(0, 6);
-
-        var rrEl = document.getElementById('display-rr');
-        if (rrEl) rrEl.textContent = appState.rr + ' RR';
-
-        var barEl = document.getElementById('rr-bar');
-        if (barEl) barEl.style.width = Math.max(0, Math.min(100, appState.rr)) + '%';
-
-        var nextDesc = document.getElementById('next-rank-desc');
-        if (nextDesc) {
-          var needed = Math.max(0, 100 - appState.rr);
-          nextDesc.textContent = needed + ' RR pour le palier suivant';
-        }
-
-        var riotBtn = document.getElementById('settings-riot-login-btn');
-        if (riotBtn) {
-          riotBtn.textContent = appState.connected
-            ? ('🎮 Connecté : ' + appState.riotId + ' (Modifier)')
-            : '🎮 Se connecter à Riot Games';
-        }
-
-        var modePill = document.getElementById('party-session-mode');
-        if (modePill) {
-          modePill.textContent = appState.token
-            ? 'Mode : Token actif en session'
-            : 'Mode : Simulation locale (aucun token)';
-        }
-
-        var settingsInfo = document.getElementById('settings-session-info');
-        if (settingsInfo) {
-          settingsInfo.textContent = appState.connected
-            ? ('Connecté en tant que ' + appState.riotId + ' • Token : ' + (appState.token ? 'Actif en mémoire (non stocké)' : 'Non renseigné'))
-            : 'Statut : Non connecté • Aucun token en session.';
-        }
-
-        var banBanner = document.getElementById('temp-ban-banner');
-        var banDetail = document.getElementById('temp-ban-detail');
-        if (banBanner && banDetail) {
-          if (appState.tempBan) {
-            banBanner.style.display = 'block';
-            banDetail.textContent = appState.tempBan;
-          } else {
-            banBanner.style.display = 'none';
-          }
-        }
-
-        var leaderName = document.getElementById('party-leader-name');
-        var leaderTag = document.getElementById('party-leader-tag');
-        if (leaderName) leaderName.textContent = idParts.name;
-        if (leaderTag) leaderTag.textContent = idParts.tag;
-
-        var count = appState.partyMembers.length;
-        var countEl = document.getElementById('party-count-text');
-        var slotEl = document.getElementById('party-slot-counter');
-        if (countEl) countEl.textContent = count;
-        if (slotEl) slotEl.textContent = count + ' / 5';
-
-        var stateEl = document.getElementById('party-state-text');
-        if (stateEl) {
-          stateEl.textContent = appState.inMatch ? 'EN PARTIE' : (appState.inQueue ? 'EN FILE' : 'DANS LE LOBBY');
-        }
-
-        Object.keys(appState.equippedSkins).forEach(function (weapon) {
-          var target = document.getElementById('equipped-skin-' + weapon);
-          if (target) target.textContent = appState.equippedSkins[weapon];
-        });
-
-        var ownedCountEl = document.getElementById('collection-owned-count');
-        if (ownedCountEl) {
-          ownedCountEl.textContent = appState.ownedSkinsCatalog.length + ' skins actifs dans le compte';
-        }
-
-        var statsList = document.getElementById('stats-match-list');
-        var careerList = document.getElementById('career-matches-container');
-        if (statsList && careerList) {
-          var html = appState.matches.map(function (m) {
-            return '<div class="match-card ' + (m.win ? 'win' : 'loss') + '">' +
-              '<div class="match-left"><div class="agent-badge">' + m.agent + '</div>' +
-              '<div><div class="match-map">' + m.map + '</div><div class="match-score">' + m.score + '</div></div></div>' +
-              '<div class="match-right"><div class="match-kda">' + m.kda + '</div>' +
-              '<div class="match-rr ' + (m.win ? 'win-text' : 'loss-text') + '">' + m.rrText + '</div></div></div>';
-          }).join('');
-          statsList.innerHTML = html;
-          careerList.innerHTML = html;
-        }
-
-        var wins = appState.matches.filter(function (m) { return m.win; }).length;
-        var wrPct = appState.matches.length ? Math.round((wins / appState.matches.length) * 100) : 0;
-        var careerWr = document.getElementById('career-wr');
-        if (careerWr) careerWr.textContent = wrPct + '%';
-        var loadedTag = document.getElementById('career-loaded-tag');
-        if (loadedTag) loadedTag.textContent = '[' + appState.matches.length + ' PARTIES]';
-      }
-
-      window.openAuthPortal = function () {
-        document.getElementById('auth-riot-id').value = appState.riotId;
-        document.getElementById('auth-rank').value = appState.rank;
-        document.getElementById('auth-rr').value = appState.rr;
-        document.getElementById('auth-token').value = appState.token || '';
-        document.getElementById('auth-message').value = appState.customMessage || '';
-        document.getElementById('auth-accept-risks').checked = appState.connected;
-        document.getElementById('auth-portal').classList.add('open');
-      };
-
-      window.closeAuthPortal = function () {
-        document.getElementById('auth-portal').classList.remove('open');
-      };
-
-      window.saveAuthSession = function () {
-        if (!document.getElementById('auth-accept-risks').checked) {
-          alert('Coche d\'abord la case de compréhension des risques avant de valider.');
-          return;
-        }
-        var idVal = (document.getElementById('auth-riot-id').value || '').trim();
-        var rankVal = (document.getElementById('auth-rank').value || '').trim();
-        var rrVal = parseInt(document.getElementById('auth-rr').value, 10);
-        var tokenVal = (document.getElementById('auth-token').value || '').trim();
-        var msgVal = (document.getElementById('auth-message').value || '').trim();
-
-        if (idVal) appState.riotId = idVal;
-        if (rankVal) {
-          appState.rank = rankVal.toUpperCase();
-          appState.shortRank = rankVal.toUpperCase().slice(0, 6);
-        }
-        if (!isNaN(rrVal)) appState.rr = Math.max(0, Math.min(100, rrVal));
-        appState.token = tokenVal;
-        if (msgVal) appState.customMessage = msgVal;
-        appState.connected = true;
-
-        persistState();
-        renderApp();
-        window.closeAuthPortal();
-      };
-
-      window.clearAuthSession = function () {
-        appState.connected = false;
-        appState.token = '';
-        persistState();
-        renderApp();
-        window.closeAuthPortal();
-      };
-
-      window.launchMatchFromApp = function () {
-        if (appState.tempBan) {
-          alert('Action bloquée : un bannissement / restriction temporaire est actif.');
-          return;
-        }
-        appState.inQueue = true;
-        appState.inMatch = true;
-        sendClientAction('launch_match', {});
-        var t = document.getElementById('status-title');
-        var s = document.getElementById('status-sub');
-        if (t) t.textContent = appState.token ? 'Partie lancée (session token active)' : 'Partie en cours (simulation locale)';
-        if (s) s.textContent = appState.token ? 'Action transmise avec le jeton de session' : 'Aucun token : simulation côté application';
-        persistState();
-        renderApp();
-      };
-
-      window.dodgeCurrentMatch = function () {
-        appState.inMatch = false;
-        appState.inQueue = false;
-        appState.rr = Math.max(0, appState.rr - 3);
-        appState.tempBan = 'Dodge détecté : pénalité temporaire de 5 min (-3 RR).';
-        sendClientAction('dodge_match', { rrDelta: -3 });
-        var t = document.getElementById('status-title');
-        var s = document.getElementById('status-sub');
-        if (t) t.textContent = 'Partie esquivée (Dodge)';
-        if (s) s.textContent = 'Retour au lobby avec pénalité';
-        persistState();
-        renderApp();
-      };
-
-      window.toggleTempBanTest = function () {
-        appState.tempBan = appState.tempBan ? null : 'Bannissement temporaire actif : restriction de file pendant 15 min.';
-        persistState();
-        renderApp();
-      };
-
-      window.simulateMemberJoin = function () {
-        if (appState.partyMembers.length >= 5) {
-          alert('Le groupe est déjà complet (5 / 5).');
-          return;
-        }
-        var idx = appState.partyMembers.length + 1;
-        appState.partyMembers.push({ name: 'Allié' + idx, tag: '#VAL' + idx, ready: true, owner: false });
-        sendClientAction('party_join', { memberCount: appState.partyMembers.length });
-        persistState();
-        renderApp();
-      };
-
-      window.leaveParty = function () {
-        appState.partyMembers = [appState.partyMembers[0]];
-        appState.inQueue = false;
-        appState.inMatch = false;
-        sendClientAction('party_leave', {});
-        persistState();
-        renderApp();
-      };
-
-      window.launchRangeMode = function () {
-        window.launchMatchFromApp();
-      };
-
-      window.inspectWeapon = function (weapon) {
-        var current = appState.equippedSkins[weapon] || 'Standard';
-        var nextSkin = prompt('Skin équipé sur ' + weapon + ' (actuel : ' + current + ') :', current);
-        if (nextSkin && nextSkin.trim()) {
-          var cleanSkin = nextSkin.trim();
-          appState.equippedSkins[weapon] = cleanSkin;
-          if (appState.ownedSkinsCatalog.indexOf(cleanSkin) === -1) {
-            appState.ownedSkinsCatalog.push(cleanSkin);
-          }
-          sendClientAction('equip_skin', { weapon: weapon, skin: cleanSkin });
-          persistState();
-          renderApp();
-        }
-      };
-
-      window.refreshAllData = function (btn) {
-        if (btn) {
-          var oldText = btn.textContent;
-          btn.textContent = '↻ Sync...';
-          setTimeout(function () { btn.textContent = oldText; }, 500);
-        }
-        sendClientAction('sync_all', {});
-        renderApp();
-      };
-
-      if (typeof window.toggleToolsDrawer !== 'function') {
-        window.toggleToolsDrawer = function () {
-          var d = document.getElementById('tools-drawer');
-          if (d) d.classList.toggle('open');
-        };
-      }
-      if (typeof window.switchTab !== 'function') {
-        window.switchTab = function (tabName, el) {
-          document.querySelectorAll('.tab-content').forEach(function (s) { s.classList.remove('active'); });
-          var target = document.getElementById('tab-' + tabName);
-          if (target) target.classList.add('active');
-          document.querySelectorAll('nav.bottom-nav .nav-item').forEach(function (b) { b.classList.remove('active'); });
-          if (el && el.classList) el.classList.add('active');
-        };
-      }
-      if (typeof window.openTool !== 'function') {
-        window.openTool = function (name) {
-          window.toggleToolsDrawer();
-          var badge = document.getElementById('dev-module-name');
-          if (badge) badge.textContent = name.toUpperCase();
-          window.switchTab('dev', null);
-        };
-      }
-      if (typeof window.goBackFromDev !== 'function') {
-        window.goBackFromDev = function () {
-          window.switchTab('stats', document.querySelectorAll('nav.bottom-nav .nav-item')[1]);
-        };
-      }
-
-      loadSavedState();
-      renderApp();
-    })();
-  </script>
 </body>
 </html>
