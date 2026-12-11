@@ -46,11 +46,16 @@ function searchPlayer(btn) {
     const tag = parts[1] ? '#' + parts[1] : '#EUW';
 
     document.getElementById('display-name').innerHTML = `${name} <span>${tag}</span>`;
-    
+    appState.riotId = `${name}${tag}`;
+    appState.connected = true;
+
     const randomRR = Math.floor(Math.random() * 95) + 5;
+    appState.rr = randomRR;
     document.getElementById('display-rr').innerText = randomRR + ' RR';
     document.getElementById('rr-bar').style.width = randomRR + '%';
-    
+    persistState();
+    renderSessionUI();
+
     btn.innerText = '🔍';
   }, 500);
 }
@@ -72,6 +77,7 @@ function triggerGameAnim(banner) {
     sub.innerText = 'Appuie pour simuler une arrivée en game';
   }
 }
+
 // 7. Sous-onglets dans Boutique (Quotidienne / Packs / Accessoires)
 function switchStoreSub(subName, btn) {
   document.querySelectorAll('.store-view').forEach(view => view.classList.remove('active'));
@@ -113,6 +119,7 @@ setInterval(() => {
     if (el) el.innerText = `${h}h ${m}m ${s}s`;
   }
 }, 1000);
+
 // 11. Sous-onglets dans Armurerie (Armes / Sprays / Identité)
 function switchArmorySub(subName, btn) {
   document.querySelectorAll('.armory-view').forEach(view => view.classList.remove('active'));
@@ -125,7 +132,8 @@ function switchArmorySub(subName, btn) {
 
 // 12. Inspection rapide d'une arme équipée
 function inspectWeapon(weapon, skin) {
-  alert(`Arme : ${weapon}\nSkin équipé : ${skin}`);
+  const currentSkin = skin || (document.getElementById('equipped-skin-' + weapon) ? document.getElementById('equipped-skin-' + weapon).innerText : 'Standard');
+  alert(`Arme : ${weapon}\nSkin équipé : ${currentSkin}`);
 }
 
 // 13. Roue des sprays dans Armurerie
@@ -161,18 +169,20 @@ function toggleIdBadge(id, checked, onText, offText) {
 
 function equipCard(name, icon) {
   document.getElementById('equipped-card-name').innerText = name.toUpperCase();
-  document.querySelector('.id-banner-art').innerText = icon;
+  const banner = document.querySelector('.id-banner-art');
+  if (banner) banner.innerText = icon;
 }
 
 // 15. Copier le code d'un viseur pro
 function copyCode(btn, code) {
-  navigator.clipboard.writeText(code).then(() => {
-    const originalText = btn.innerText;
-    btn.innerText = '✅ Copié !';
-    setTimeout(() => {
-      btn.innerText = originalText;
-    }, 2000);
-  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).catch(() => {});
+  }
+  const originalText = btn.innerText;
+  btn.innerText = '✅ Copié !';
+  setTimeout(() => {
+    btn.innerText = originalText;
+  }, 2000);
 }
 
 // 16. Simuler l'envoi du viseur vers le jeu
@@ -186,14 +196,216 @@ function sendCrosshairUI(btn, playerName) {
   }, 2000);
 }
 
-// 17. Simulation connexion Riot Games (Onglet Paramètres)
-function connectRiot(btn) {
-  btn.innerText = '⏳ Connexion à Riot SSO...';
-  setTimeout(() => {
-    btn.innerText = '✅ Compte Riot Connecté';
-    btn.style.background = '#10B981';
-  }, 1000);
+// 17. Portail de connexion Riot Games (ouvert depuis Paramètres) & session en mémoire
+const STORAGE_KEY = 'valthinks_state_v1';
+const BACKEND_ENDPOINT = '';
+
+const appState = {
+  connected: false,
+  riotId: 'Héraclès#mommy',
+  rank: 'DIAMANT 1',
+  rr: 68,
+  token: '',
+  customMessage: 'Connecte ton compte depuis Paramètres pour charger ton profil réel.',
+  tempBan: null,
+  partyCount: 1
+};
+
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      Object.assign(appState, parsed, { token: '' });
+    }
+  } catch (e) {}
 }
+
+function persistState() {
+  try {
+    // Le jeton de session reste uniquement en mémoire et n'est jamais écrit dans localStorage
+    const safeCopy = Object.assign({}, appState, { token: '' });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(safeCopy));
+  } catch (e) {}
+}
+
+function sendClientAction(actionName, payload) {
+  if (!BACKEND_ENDPOINT || BACKEND_ENDPOINT.indexOf('https://') !== 0) {
+    return Promise.resolve({ mode: 'local', action: actionName, hasToken: Boolean(appState.token) });
+  }
+  return fetch(BACKEND_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: actionName,
+      riotId: appState.riotId,
+      token: appState.token || null,
+      payload: payload || {}
+    })
+  }).then(res => res.json()).catch(() => ({ mode: 'local-fallback', action: actionName }));
+}
+
+function renderSessionUI() {
+  const parts = (appState.riotId || 'Joueur#EUW').split('#');
+  const name = parts[0] || 'Joueur';
+  const tag = '#' + (parts[1] || 'EUW');
+
+  const displayNameEl = document.getElementById('display-name');
+  if (displayNameEl) displayNameEl.innerHTML = `${name} <span>${tag}</span>`;
+
+  const msgEl = document.getElementById('player-custom-msg');
+  if (msgEl) msgEl.innerText = appState.customMessage;
+
+  const rankEl = document.getElementById('display-rank');
+  if (rankEl) rankEl.innerText = appState.rank;
+
+  const rrEl = document.getElementById('display-rr');
+  if (rrEl) rrEl.innerText = appState.rr + ' RR';
+
+  const barEl = document.getElementById('rr-bar');
+  if (barEl) barEl.style.width = Math.max(0, Math.min(100, appState.rr)) + '%';
+
+  const modePill = document.getElementById('party-session-mode');
+  if (modePill) {
+    modePill.innerText = appState.token ? 'Mode : Token actif en session' : 'Mode : Simulation locale (aucun token)';
+  }
+
+  const riotBtn = document.getElementById('settings-riot-login-btn');
+  if (riotBtn) {
+    riotBtn.innerText = appState.connected ? `🎮 Connecté : ${appState.riotId} (Modifier)` : '🎮 Se connecter à Riot Games';
+  }
+
+  const infoEl = document.getElementById('settings-session-info');
+  if (infoEl) {
+    infoEl.innerText = appState.connected
+      ? `Connecté : ${appState.riotId} • Token : ${appState.token ? 'Actif en mémoire (non stocké)' : 'Non renseigné'}`
+      : 'Statut : Non connecté • Aucun token en session.';
+  }
+
+  const banBanner = document.getElementById('temp-ban-banner');
+  const banDetail = document.getElementById('temp-ban-detail');
+  if (banBanner && banDetail) {
+    banBanner.style.display = appState.tempBan ? 'block' : 'none';
+    banDetail.innerText = appState.tempBan || '';
+  }
+
+  updateHeaderRank(appState.rank);
+}
+
+function openAuthPortal() {
+  const idInput = document.getElementById('auth-riot-id');
+  const rankInput = document.getElementById('auth-rank');
+  const rrInput = document.getElementById('auth-rr');
+  const tokenInput = document.getElementById('auth-token');
+  const msgInput = document.getElementById('auth-message');
+  const acceptCb = document.getElementById('auth-accept-risks');
+
+  if (idInput) idInput.value = appState.riotId;
+  if (rankInput) rankInput.value = appState.rank;
+  if (rrInput) rrInput.value = appState.rr;
+  if (tokenInput) tokenInput.value = appState.token || '';
+  if (msgInput) msgInput.value = appState.customMessage || '';
+  if (acceptCb) acceptCb.checked = appState.connected;
+
+  const portal = document.getElementById('auth-portal');
+  if (portal) portal.classList.add('open');
+}
+
+function closeAuthPortal() {
+  const portal = document.getElementById('auth-portal');
+  if (portal) portal.classList.remove('open');
+}
+
+function saveAuthSession() {
+  const acceptCb = document.getElementById('auth-accept-risks');
+  if (acceptCb && !acceptCb.checked) {
+    alert('Coche d\'abord la case de compréhension des risques avant de valider.');
+    return;
+  }
+
+  const idVal = (document.getElementById('auth-riot-id')?.value || '').trim();
+  const rankVal = (document.getElementById('auth-rank')?.value || '').trim();
+  const rrVal = parseInt(document.getElementById('auth-rr')?.value, 10);
+  const tokenVal = (document.getElementById('auth-token')?.value || '').trim();
+  const msgVal = (document.getElementById('auth-message')?.value || '').trim();
+
+  if (idVal) appState.riotId = idVal;
+  if (rankVal) appState.rank = rankVal.toUpperCase();
+  if (!isNaN(rrVal)) appState.rr = Math.max(0, Math.min(100, rrVal));
+  appState.token = tokenVal;
+  if (msgVal) appState.customMessage = msgVal;
+  appState.connected = true;
+
+  persistState();
+  renderSessionUI();
+  closeAuthPortal();
+}
+
+function clearAuthSession() {
+  appState.connected = false;
+  appState.token = '';
+  persistState();
+  renderSessionUI();
+  closeAuthPortal();
+}
+
+function launchMatchFromApp() {
+  if (appState.tempBan) {
+    alert('Action bloquée : une restriction / ban temporaire est actif.');
+    return;
+  }
+  sendClientAction('launch_match', {});
+  const title = document.getElementById('status-title');
+  const sub = document.getElementById('status-sub');
+  if (title) title.innerText = appState.token ? 'PARTIE LANCÉE (TOKEN ACTIF)' : 'PARTIE EN COURS (SIMULATION)';
+  if (sub) sub.innerText = appState.token ? 'Commande transmise avec le jeton de session' : 'Mode simulation locale';
+}
+
+function dodgeCurrentMatch() {
+  appState.rr = Math.max(0, appState.rr - 3);
+  appState.tempBan = 'Dodge détecté : pénalité temporaire de 5 min (-3 RR).';
+  sendClientAction('dodge_match', { rrDelta: -3 });
+  persistState();
+  renderSessionUI();
+}
+
+function toggleTempBanTest() {
+  appState.tempBan = appState.tempBan ? null : 'Bannissement temporaire actif : restriction de file pendant 15 min.';
+  persistState();
+  renderSessionUI();
+}
+
+function simulateMemberJoin() {
+  if (appState.partyCount < 5) appState.partyCount++;
+  const countEl = document.getElementById('party-count-text');
+  const slotEl = document.getElementById('party-slot-counter');
+  if (countEl) countEl.innerText = appState.partyCount;
+  if (slotEl) slotEl.innerText = `${appState.partyCount} / 5`;
+  sendClientAction('party_join', { partyCount: appState.partyCount });
+}
+
+function leaveParty() {
+  appState.partyCount = 1;
+  const countEl = document.getElementById('party-count-text');
+  const slotEl = document.getElementById('party-slot-counter');
+  if (countEl) countEl.innerText = '1';
+  if (slotEl) slotEl.innerText = '1 / 5';
+  sendClientAction('party_leave', {});
+}
+
+function launchRangeMode() {
+  launchMatchFromApp();
+}
+
+function refreshAllData(btn) {
+  if (!btn) return;
+  const prev = btn.innerText;
+  btn.innerText = '⏳ Sync...';
+  sendClientAction('sync_all', {});
+  renderSessionUI();
+  setTimeout(() => { btn.innerText = prev; }, 600);
+}
+
 // 18. Changement de mode de jeu dans le Groupe
 const gameModes = ['Unrated', 'Compétitif', 'Vélocité', 'Combat à mort', 'Spike Rush'];
 let currentModeIdx = 0;
@@ -206,7 +418,10 @@ function cycleGameMode() {
 
 function inviteFriend() {
   const pseudo = prompt('Entre le Pseudo#Tag de ton ami à inviter :');
-  if (pseudo) alert(`Invitation envoyée à ${pseudo} !`);
+  if (pseudo) {
+    alert(`Invitation envoyée à ${pseudo} !`);
+    simulateMemberJoin();
+  }
 }
 
 // 19. Recherche de partie (Trouver une partie / Annuler)
@@ -252,6 +467,7 @@ function toggleFriendWatch(checkbox) {
   checkbox.closest('.cond-box').classList.toggle('active', checkbox.checked);
   if (box) box.style.display = checkbox.checked ? 'block' : 'none';
 }
+
 // 21. Bascule Toutes les cartes / Par carte
 function switchAgentMode(mode, btn) {
   btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
@@ -341,61 +557,7 @@ function saveAgentModal() {
   }
   closeAgentModal();
 }
+
 // 23. Menu latéral Outils (bouton ☰)
 function toggleToolsDrawer() {
-  const drawer = document.getElementById('tools-drawer');
-  if (drawer) drawer.classList.toggle('open');
-}
-
-let previousTabId = 'tab-stats';
-
-function openTool(toolName) {
-  toggleToolsDrawer();
-  const currentActive = document.querySelector('.tab-content.active');
-  if (currentActive && currentActive.id !== 'tab-dev') {
-    previousTabId = currentActive.id;
-  }
-  document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-  document.getElementById('dev-module-name').innerText = toolName;
-  document.getElementById('tab-dev').classList.add('active');
-}
-
-function goBackFromDev() {
-  document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-  const prev = document.getElementById(previousTabId);
-  if (prev) prev.classList.add('active');
-}
-// 24. Mise à jour automatique du badge de rang dans l'en-tête
-function updateHeaderRank(rankName) {
-  const pill = document.getElementById('header-rank-badge');
-  const gem = document.getElementById('header-gem');
-  const label = document.getElementById('header-rank-label');
-  if (!pill || !gem || !label) return;
-
-  const r = rankName.toUpperCase();
-  label.innerText = r.replace('DIAMANT', 'DIA').replace('ASCENDANT', 'ASC').replace('IMMORTEL', 'IMMO').replace('RADIANT', 'RAD').replace('PLATINE', 'PLAT');
-
-  if (r.includes('RADIANT')) {
-    pill.style.borderColor = '#FEF08A';
-    pill.style.background = 'rgba(254, 240, 138, 0.16)';
-    gem.style.background = 'linear-gradient(135deg, #FEF9C3, #EAB308)';
-    label.style.color = '#FEF08A';
-  } else if (r.includes('IMMORTEL')) {
-    pill.style.borderColor = '#FF4655';
-    pill.style.background = 'rgba(255, 70, 85, 0.16)';
-    gem.style.background = 'linear-gradient(135deg, #FCA5A5, #DC2626)';
-    label.style.color = '#FECACA';
-  } else if (r.includes('ASCENDANT')) {
-    pill.style.borderColor = '#10B981';
-    pill.style.background = 'rgba(16, 185, 129, 0.16)';
-    gem.style.background = 'linear-gradient(135deg, #6EE7B7, #059669)';
-    label.style.color = '#A7F3D0';
-  } else {
-    pill.style.borderColor = '#A855F7';
-    pill.style.background = 'rgba(168, 85, 247, 0.14)';
-    gem.style.background = 'linear-gradient(135deg, #E879F9, #9333EA)';
-    label.style.color = '#E9D5FF';
-  }
-}
-
-
+  const dra
