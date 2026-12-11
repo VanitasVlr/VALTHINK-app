@@ -234,7 +234,8 @@
     .status-sub { font-size: 11px; color: #94a3b8; }
     .match-card { display: flex; justify-content: space-between; align-items: center; padding: 12px; }
     .match-card.win { border-left: 4px solid #22c55e; }
-    .match-card.loss { border-left: 4px solid #ef4444; }
+    .match-card.loss { border
+ { border-left: 4px solid #ef4444; }
     .match-left { display: flex; align-items: center; gap: 10px; }
     .agent-badge { background: #1e293b; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; }
     .match-map { font-weight: 700; font-size: 13px; }
@@ -363,7 +364,8 @@
     .tool-info { flex: 1; }
     .tool-title { font-weight: 700; font-size: 14px; }
     .tool-desc { font-size: 11px; color: #94a3b8; }
-    .red-bar { width: 4px; height: 14px; background: #ff4655; display: inline-block; border-radius: 2px; }
+    .red-bar { width: 4px; height: 14px; background: #ff465
+ackground: #ff4655; display: inline-block; border-radius: 2px; }
     .gold-bar { width: 4px; height: 14px; background: #facc15; display: inline-block; border-radius: 2px; }
     .career-header-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; margin-bottom: 10px; }
     .store-top-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
@@ -395,7 +397,8 @@
     .friend-watch-item { padding: 6px 8px; border-radius: 8px; background: #131c2e; margin-top: 4px; font-size: 12px; cursor: pointer; }
     .friend-watch-item.selected { border: 1px solid #ff4655; }
     .map-pick-card { display: flex; justify-content: space-between; align-items: center; background: #182235; padding: 10px 12px; border-radius: 10px; margin-top: 8px; cursor: pointer; }
-    .modal-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+    .modal-title { font-weight: 800; font-size: 15px; margin-bottom:
+size: 15px; margin-bottom: 6px; }
     .agents-roster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
     .roster-agent-btn { background: #182235; border: 1px solid #2a3b5c; color: #f8fafc; border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .roster-agent-btn.picked { background: #ff4655; border-color: #ff4655; }
@@ -498,8 +501,181 @@
 
       <div class="party-carousel" id="party-members-list">
         <div class="member-card active">
-          <div class="member-banner">�
-                <div class="agent-modal-overlay" id="agent-modal">
+          <div class="member-banner">🌆<span class="ready-badge">PRÊT</span></div>
+          <div class="member-info">
+            <div class="member-name" id="party-leader-name">Héraclès</div>
+            <div class="member-tag" id="party-leader-tag">#mommy</div>
+            <div class="member-roles">
+              <span class="role-tag">TOI</span>
+              <span class="role-tag">PROPRIÉTAIRE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="member-card empty">
+          <div class="empty-slot-box"><div class="plus-diamond">+</div></div>
+          <div class="member-info">
+            <div class="member-name">Place libre</div>
+            <button class="invite-slot-btn" onclick="simulateMemberJoin()">INVITER</button>
+          </div>
+        </div>
+
+        <div class="member-card empty">
+          <div class="empty-slot-box"><div class="plus-diamond">+</div></div>
+          <div class="member-info">
+            <div class="member-name">Place libre</div>
+            <button class="invite-slot-btn" onclick="simulateMemberJoin()">INVITER</button>
+          </div>
+        </div>
+      </div>
+      <div class="section-desc" style="margin:8px 0 12px 0;">Balaye pour voir ton groupe et inviter des amis</div>
+
+      <button class="leave-party-btn" onclick="leaveParty()">QUITTER LE GROUPE</button>
+
+      <div class="profile-card" style="padding:14px;">
+        <div class="mini-label" style="margin-bottom:8px;">MODE DE JEU</div>
+        <div class="mode-selector-box" onclick="cycleGameMode()">
+          <div>
+            <div class="mode-title" id="selected-mode-name">Unrated</div>
+            <div class="mode-sub">CHOISIS UNE FILE</div>
+          </div>
+          <span>›</span>
+        </div>
+      </div>
+
+      <button class="range-btn" onclick="launchRangeMode()">
+        <span>ENTRER DANS LE RANGE</span>
+        <span>🎯</span>
+      </button>
+
+      <div class="profile-card" style="padding:0; overflow:hidden;">
+        <div class="party-option-row" onclick="alert('Code du groupe : VAL-8492')">
+          <span>CODE DU GROUPE</span>
+          <span>💬</span>
+        </div>
+        <div class="party-option-row" style="border:none;">
+          <span>GROUPE FERMÉ</span>
+          <input type="checkbox" checked onchange="document.getElementById('party-privacy-text').innerText = this.checked ? 'CLOSED' : 'OPEN'">
+        </div>
+      </div>
+
+      <button class="riot-btn" style="width:100%; margin-bottom:14px;" onclick="simulateMemberJoin()">INVITER</button>
+
+      <div class="creator-card">
+        <div>
+          <div class="creator-title">Envie de jouer avec le développeur ?</div>
+          <div class="creator-pseudo">Vanitas TikTok <span>#ego</span></div>
+        </div>
+        <button class="copy-creator-btn" onclick="copyCode(this, 'Vanitas TikTok#ego')">COPIER</button>
+      </div>
+
+      <div class="profile-card" style="padding:14px;">
+        <div class="daily-header" style="margin-bottom:4px;">
+          <span class="mini-label" style="margin:0;">FILE • <span id="queue-status-text" style="color:#FF4655;">INACTIF</span></span>
+        </div>
+        <div class="section-desc" style="margin-bottom:10px;" id="queue-sub-text">Prêt à entrer en file</div>
+        <button class="riot-btn" id="find-match-btn" onclick="toggleQueue(this)" style="width:100%; margin-bottom:14px;">TROUVER UNE PARTIE</button>
+
+        <div class="auto-panel">
+          <div class="auto-header" onclick="toggleAutoSection('auto-queue-body')">
+            <div>
+              <div class="toggle-title">FILE AUTO</div>
+              <div class="toggle-desc" id="auto-queue-summary">Appuyez pour configurer</div>
+            </div>
+            <button class="auto-activate-btn" id="auto-queue-btn" onclick="event.stopPropagation(); activateAutoQueue(this)">ACTIVER</button>
+          </div>
+
+          <div class="auto-body" id="auto-queue-body">
+            <div class="mini-label" style="margin:10px 0 8px 0;">LANCER LA FILE DÈS QUE L'UN DE CES CAS SE PRODUIT</div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Un compte à rebours se termine</span><input type="checkbox" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+              <div class="cond-choices">
+                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">00:30</button>
+                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">01:00</button>
+                <button class="c-choice active cq-time" onclick="selectGroupBtn(this, '.cq-time')">02:00</button>
+                <button class="c-choice cq-time" onclick="selectGroupBtn(this, '.cq-time')">05:00</button>
+              </div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Le groupe atteint X joueurs</span><input type="checkbox" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+              <div class="cond-choices">
+                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">2</button>
+                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">3</button>
+                <button class="c-choice cq-num" onclick="selectGroupBtn(this, '.cq-num')">4</button>
+                <button class="c-choice active cq-num" onclick="selectGroupBtn(this, '.cq-num')">5</button>
+              </div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Tout le groupe est prêt</span><input type="checkbox" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Un ami choisi se connecte</span><input type="checkbox" onchange="this.closest('.cond-box').classList.toggle('active', this.checked)"></div>
+            </div>
+
+            <div class="cond-box">
+              <div class="cond-top"><span>Un ami choisi rejoint mon groupe</span><input type="checkbox" onchange="toggleFriendWatch(this)"></div>
+              <div class="watch-friends-list" id="watch-friends-box" style="display:none;">
+                <div class="mini-label" style="margin:8px 0 6px 0;">AMIS À SURVEILLER</div>
+                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● aimeR ovsievlr#K2R</div>
+                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● E36Gang#3699</div>
+                <div class="friend-watch-item" onclick="this.classList.toggle('selected')">● Fille100aim#SUN</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card" style="padding:14px;">
+        <div class="auto-header" onclick="toggleAutoSection('auto-agent-body')">
+          <div>
+            <div class="toggle-title">SÉLECTION AUTO D'AGENT</div>
+            <div class="toggle-desc" id="auto-agent-status">Désactivée • appuyez pour configurer</div>
+          </div>
+          <input type="checkbox" onclick="event.stopPropagation()" onchange="document.getElementById('auto-agent-status').innerText = this.checked ? 'Activée • verrouillage instantané' : 'Désactivée • appuyez pour configurer'">
+        </div>
+
+        <div class="auto-body" id="auto-agent-body">
+          <div class="toggle-row" style="margin-top:12px;">
+            <span class="toggle-title">Moment de sélection</span>
+            <span style="color:#FF4655; font-size:12px; font-weight:800;">Instantané ▾</span>
+          </div>
+
+          <div class="sub-tabs">
+            <button class="sub-tab-btn active" onclick="switchAgentMode('all', this)">TOUTES LES CARTES</button>
+            <button class="sub-tab-btn" onclick="switchAgentMode('permap', this)">PAR CARTE</button>
+          </div>
+
+          <p class="section-desc">Classez jusqu'à 5 agents. Le premier que vous possédez et encore libre est sélectionné.</p>
+
+          <div id="agent-mode-all">
+            <div class="map-pick-card" id="map-card-all" onclick="openAgentModal('all', 'Toutes les cartes')">
+              <span>Toutes les cartes</span>
+              <span>▸</span>
+            </div>
+          </div>
+
+          <div id="agent-mode-permap" style="display:none;">
+            <div class="map-pick-card" id="map-card-abyss" onclick="openAgentModal('abyss', 'Abyss')"><span>🌉 Abyss</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card-ascent" onclick="openAgentModal('ascent', 'Ascent')"><span>🏛️ Ascent</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card-bind" onclick="openAgentModal('bind', 'Bind')"><span>🏜️ Bind</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card-breeze" onclick="openAgentModal('breeze', 'Breeze')"><span>🏝️ Breeze</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card
+="display:none;">
+            <div class="map-pick-card" id="map-card-abyss" onclick="openAgentModal('abyss', 'Abyss')"><span>🌉 Abyss</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card-ascent" onclick="openAgentModal('ascent', 'Ascent')"><span>🏛️ Ascent</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card-bind" onclick="openAgentModal('bind', 'Bind')"><span>🏜️ Bind</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card-breeze" onclick="openAgentModal('breeze', 'Breeze')"><span>🏝️ Breeze</span><span>▸</span></div>
+            <div class="map-pick-card" id="map-card-corrode" onclick="openAgentModal('corrode', 'Corrode')"><span>🏭 Corrode</span><span>▸</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="agent-modal-overlay" id="agent-modal">
       <div class="agent-modal-box">
         <div class="modal-title" id="modal-map-title">Classer les agents • Abyss</div>
         <div class="section-desc" style="margin-bottom:10px;">Classez jusqu'à 5 agents. Le premier libre est sélectionné.</div>
@@ -774,6 +950,7 @@
       </div>
     </section>
   </main>
+
   <div class="drawer-overlay" id="tools-drawer" onclick="if(event.target === this) toggleToolsDrawer()">
     <div class="drawer-panel">
       <div class="drawer-header">
@@ -868,3 +1045,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+
