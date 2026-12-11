@@ -65,7 +65,7 @@
     .tab-content.active { display: block; }
     .sub-view, .store-view, .armory-view { display: none; }
     .sub-view.active, .store-view.active, .armory-view.active { display: block; }
-    .profile-card, .act-grid-card, .ch-card, .creator-card, .auto-panel, .wheel-card, .id-preview-card, .collection-value-card, .featured-bundle, .dev-card, .status-banner, .match-card, .invite-banner {
+    .profile-card, .act-grid-card, .ch-card, .creator-card, .auto-panel, .collection-value-card, .featured-bundle, .dev-card, .status-banner, .match-card {
       background: #131c2e;
       border: 1px solid #23304a;
       border-radius: 14px;
@@ -97,7 +97,7 @@
       gap: 8px;
       margin-top: 10px;
     }
-    .client-action-btn, .riot-btn, .filter-btn, .sub-tab-btn, .store-refresh-btn, .store-link-btn, .invite-slot-btn, .leave-party-btn, .range-btn, .copy-creator-btn, .auto-activate-btn, .c-choice, .plat-btn, .modal-btn, .dev-back-btn, .bundle-price-btn, .invite-btn, .bell-btn {
+    .client-action-btn, .riot-btn, .filter-btn, .sub-tab-btn, .store-refresh-btn, .store-link-btn, .invite-slot-btn, .leave-party-btn, .range-btn, .copy-creator-btn, .auto-activate-btn, .c-choice, .plat-btn, .modal-btn, .dev-back-btn, .bundle-price-btn {
       background: #1e293b;
       color: #f8fafc;
       border: 1px solid #334155;
@@ -192,8 +192,314 @@
       flex-wrap: wrap;
       margin: 8px 0;
     }
-    .plat-btn.active, .filter-btn.active, .sub-tab-
-    <div class="agent-modal-overlay" id="agent-modal">
+    .plat-btn.active, .filter-btn.active, .sub-tab-btn.active, .c-choice.active {
+      background: #ff4655;
+      border-color: #ff4655;
+      color: #fff;
+    }
+    .rank-showcase { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .rank-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gem-shape { width: 18px; height: 18px; transform: rotate(45deg); background: #a855f7; }
+    .rank-title.diamond-text { font-size: 16px; font-weight: 800; color: #c084fc; }
+    .rank-rr-big { font-size: 13px; color: #cbd5e1; font-weight: 700; }
+    .rr-progress-section { margin-top: 10px; }
+    .rr-labels { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .rr-bar-bg { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .rr-bar-fill { height: 100%; background: #ff4655; border-radius: 999px; }
+    .next-rank-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #23304a;
+      font-size: 12px;
+    }
+    .winrate-big { font-weight: 800; color: #38bdf8; }
+    .next-title { font-weight: 800; font-size: 11px; text-align: right; }
+    .next-desc { color: #94a3b8; font-size: 11px; text-align: right; }
+    .status-banner { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .status-left { display: flex; align-items: center; gap: 10px; }
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
+    .status-title { font-weight: 700; font-size: 13px; }
+    .status-sub { font-size: 11px; color: #94a3b8; }
+    .match-card { display: flex; justify-content: space-between; align-items: center; padding: 12px; }
+    .match-card.win { border-left: 4px solid #22c55e; }
+    .match-card.loss { border-left: 4px solid #ef4444; }
+    .match-left { display: flex; align-items: center; gap: 10px; }
+    .agent-badge { background: #1e293b; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .match-map { font-weight: 700; font-size: 13px; }
+    .match-score { font-size: 11px; color: #94a3b8; }
+    .match-right { text-align: right; }
+    .match-kda { font-size: 12px; font-weight: 700; }
+    .win-text { color: #4ade80; font-size: 11px; font-weight: 700; }
+    .loss-text { color: #f87171; font-size: 11px; font-weight: 700; }
+    .ad-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 62px;
+      height: 46px;
+      background: #161f33;
+      border-top: 1px solid #26344f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #94a3b8;
+      z-index: 25;
+    }
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      z-index: 35;
+    }
+    nav.bottom-nav .nav-item {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    nav.bottom-nav .nav-item.active { color: #ff4655; font-weight: 700; }
+    .drawer-overlay, .portal-overlay, .agent-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
+    }
+    .drawer-overlay.open { display: flex; justify-content: flex-start; }
+    .portal-overlay.open, .agent-modal-overlay.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+    .drawer-panel {
+      width: 82%;
+      max-width: 320px;
+      height: 100%;
+      background: #111827;
+      border-right: 1px solid #26344f;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .portal-box, .agent-modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #131c2e;
+      border: 1px solid #2a3b5c;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .portal-input {
+      width: 100%;
+      background: #0b101b;
+      color: #f8fafc;
+      border: 1px solid #2c3e61;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .risk-box {
+      background: #2a1215;
+      border: 1px solid #f87171;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #fecaca;
+      margin-bottom: 12px;
+    }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .drawer-close {
+      background: #1f2937;
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .tool-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #182235;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .tool-info { flex: 1; }
+    .tool-title { font-weight: 700; font-size: 14px; }
+    .tool-desc { font-size: 11px; color: #94a3b8; }
+    .red-bar { width: 4px; height: 14px; background: #ff4655; display: inline-block; border-radius: 2px; }
+    .gold-bar { width: 4px; height: 14px; background: #facc15; display: inline-block; border-radius: 2px; }
+    .career-header-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .store-top-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .party-status-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .party-state { font-size: 16px; font-weight: 800; }
+    .mode-pill { background: #1e293b; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .daily-header { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px 0; }
+    .party-carousel { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .member-card { min-width: 140px; background: #182235; border: 1px solid #26344f; border-radius: 12px; padding: 10px; }
+    .member-banner { font-size: 24px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .ready-badge { font-size: 9px; background: #14532d; color: #86efac; padding: 2px 6px; border-radius: 6px; }
+    .member-name { font-weight: 700; font-size: 13px; }
+    .member-tag { font-size: 11px; color: #94a3b8; }
+    .role-tag { display: inline-block; font-size: 9px; background: #1e293b; padding: 2px 6px; border-radius: 6px; margin-top: 4px; }
+    .empty-slot-box { height: 52px; display: flex; align-items: center; justify-content: center; background: #111827; border-radius: 8px; margin-bottom: 8px; }
+    .plus-diamond { font-size: 18px; color: #94a3b8; }
+    .mode-selector-box { display: flex; justify-content: space-between; align-items: center; background: #182235; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+    .mode-title { font-weight: 700; font-size: 14px; }
+    .mode-sub { font-size: 10px; color: #94a3b8; }
+    .party-option-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid #1e293b; font-size: 13px; cursor: pointer; }
+    .creator-card { display: flex; justify-content: space-between; align-items: center; }
+    .creator-title { font-size: 12px; color: #94a3b8; }
+    .creator-pseudo { font-weight: 800; font-size: 14px; }
+    .auto-header, .toggle-row, .cond-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .toggle-title { font-weight: 700; font-size: 13px; }
+    .auto-body { display: none; margin-top: 10px; }
+    .auto-body.open { display: block; }
+    .cond-box { background: #182235; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+    .friend-watch-item { padding: 6px 8px; border-radius: 8px; background: #131c2e; margin-top: 4px; font-size: 12px; cursor: pointer; }
+    .friend-watch-item.selected { border: 1px solid #ff4655; }
+    .map-pick-card { display: flex; justify-content: space-between; align-items: center; background: #182235; padding: 10px 12px; border-radius: 10px; margin-top: 8px; cursor: pointer; }
+    .modal-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+    .agents-roster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+    .roster-agent-btn { background: #182235; border: 1px solid #2a3b5c; color: #f8fafc; border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .roster-agent-btn.picked { background: #ff4655; border-color: #ff4655; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .modal-btn.ok { background: #ff4655; border-color: #ff4655; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="menu-btn" onclick="toggleToolsDrawer()">☰</div>
+      <div class="logo">VAL<span>thinks</span></div>
+    </div>
+    <div class="header-right">
+      <div class="header-rank-pill" id="header-rank-badge" onclick="switchTab('stats', document.querySelectorAll('nav.bottom-nav .nav-item')[1])">
+        <div class="mini-gem" id="header-gem"></div>
+        <span id="header-rank-label">DIA 1</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="portal-overlay" id="auth-portal">
+    <div class="portal-box">
+      <div class="drawer-header">
+        <strong>Connexion Riot Games &amp; Session</strong>
+        <button class="drawer-close" onclick="closeAuthPortal()">✕</button>
+      </div>
+      <div class="risk-box">
+        <strong>⚠️ Risques liés à la connexion :</strong> le jeton reste uniquement en mémoire pendant ta session (pas enregistré en clair dans le stockage local). L'usage d'un jeton pour des actions client (*dodge*, groupe, équipement) comporte des risques de sécurité si le jeton fuite et des pénalités possibles (perte de RR, restrictions ou ban) selon les règles de l'éditeur.
+      </div>
+      <label class="mini-label">PSEUDO#TAG</label>
+      <input class="portal-input" id="auth-riot-id" type="text" placeholder="Ex: Nova#EUW">
+      <label class="mini-label">RANG ACTUEL &amp; RR</label>
+      <div style="display:flex; gap:8px;">
+        <input class="portal-input" id="auth-rank" type="text" placeholder="Ex: PLATINE 3">
+        <input class="portal-input" id="auth-rr" type="number" min="0" max="100" placeholder="RR (0-100)" style="max-width:110px;">
+      </div>
+      <label class="mini-label">JETON DE SESSION / TOKEN (SESSION ACTIVE UNIQUEMENT)</label>
+      <input class="portal-input" id="auth-token" type="password" placeholder="Colle le token de session ou laisse vide">
+      <label class="mini-label">MESSAGE D'ACCUEIL / NOTE</label>
+      <input class="portal-input" id="auth-message" type="text" placeholder="Ton message personnalisé">
+      <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; margin-bottom:12px; cursor:pointer;">
+        <input type="checkbox" id="auth-accept-risks">
+        <span>Je comprends les risques de connexion, la gestion du token en session et les pénalités possibles (dodge / ban).</span>
+      </label>
+      <div style="display:flex; gap:8px;">
+        <button class="riot-btn" onclick="saveAuthSession()">Valider et synchroniser</button>
+        <button class="riot-btn dark-btn" onclick="clearAuthSession()">Déconnecter</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="ban-banner" id="temp-ban-banner" style="display:none;">
+      <strong>⛔ RESTRICTIONS / BAN TEMPORAIRE ACTIF :</strong>
+      <span id="temp-ban-detail"></span>
+    </div>
+
+    <section id="tab-dev" class="tab-content">
+      <button class="dev-back-btn" onclick="goBackFromDev()">← Retour</button>
+      <div class="dev-card">
+        <div style="font-size:28px;">🚧</div>
+        <div class="mini-label" id="dev-module-name">MODULE</div>
+        <h2 style="margin:6px 0; font-size:18px;">Sorry, l'application est en développement</h2>
+        <p class="section-desc">Cette fonctionnalité arrive très vite dans une prochaine mise à jour de VALTHINK.</p>
+      </div>
+    </section>
+
+    <section id="tab-party" class="tab-content">
+      <div class="store-top-header">
+        <div class="career-header-title" style="margin-bottom:0;"><span class="red-bar"></span> GROUPE</div>
+        <button class="store-refresh-btn" onclick="refreshAllData(this)">↻ ACTUALISER</button>
+      </div>
+
+      <div class="profile-card" style="padding:14px;">
+        <div class="party-status-row">
+          <div>
+            <div class="mini-label">STATUT</div>
+            <div class="party-state" id="party-state-text">DANS LE LOBBY</div>
+            <div class="section-desc" style="margin:0;"><span id="party-count-text">1</span> membre(s) • <span id="party-privacy-text">CLOSED</span></div>
+            <div class="session-pill" id="party-session-mode">Mode : Simulation locale (aucun token)</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="mode-pill" id="party-mode-badge">Unrated</span>
+            <div class="mini-label" style="margin-top:6px;">PROPRIÉTAIRE</div>
+          </div>
+        </div>
+        <div class="client-bar">
+          <button class="client-action-btn" onclick="launchMatchFromApp()">▶ Lancer partie</button>
+          <button class="client-action-btn dodge" onclick="dodgeCurrentMatch()">🛑 Dodge game</button>
+          <button class="client-action-btn" onclick="simulateMemberJoin()">+ Simuler ami</button>
+        </div>
+      </div>
+
+      <div class="daily-header">
+        <span class="history-header" style="margin:0;">MEMBRES</span>
+        <span class="mini-label" id="party-slot-counter" style="color:#67E8F9;">1 / 5</span>
+      </div>
+
+      <div class="party-carousel" id="party-members-list">
+        <div class="member-card active">
+          <div class="member-banner">�
+                <div class="agent-modal-overlay" id="agent-modal">
       <div class="agent-modal-box">
         <div class="modal-title" id="modal-map-title">Classer les agents • Abyss</div>
         <div class="section-desc" style="margin-bottom:10px;">Classez jusqu'à 5 agents. Le premier libre est sélectionné.</div>
@@ -276,6 +582,7 @@
         </div>
       </div>
     </section>
+
     <section id="tab-career" class="tab-content">
       <div class="career-header-title"><span class="gold-bar"></span> CARRIÈRE <span class="mini-label" id="career-loaded-tag" style="margin:0;">[2 PARTIES]</span></div>
 
@@ -558,363 +865,6 @@
     </button>
   </nav>
 
-  <script>
-    (function () {
-      var STORAGE_KEY = 'valthinks_state_v1';
-
-      var appState = {
-        connected: false,
-        riotId: 'Héraclès#mommy',
-        rank: 'DIAMANT 1',
-        rr: 68,
-        token: '',
-        customMessage: 'Connecte ton compte depuis Paramètres pour charger ton profil réel.',
-        tempBan: null,
-        partyCount: 1,
-        modeIndex: 0,
-        modes: ['Unrated', 'Compétitif', 'Vélocité', 'Combat à mort'],
-        inQueue: false
-      };
-
-      function loadSavedState() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            appState = Object.assign({}, appState, parsed, { token: '' });
-          }
-        } catch (e) {}
-      }
-
-      function persistState() {
-        try {
-          var safeCopy = Object.assign({}, appState, { token: '' });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(safeCopy));
-        } catch (e) {}
-      }
-
-      function renderSessionUI() {
-        var parts = (appState.riotId || 'Joueur#EUW').split('#');
-        var name = parts[0] || 'Joueur';
-        var tag = '#' + (parts[1] || 'EUW');
-
-        var displayNameEl = document.getElementById('display-name');
-        if (displayNameEl) displayNameEl.innerHTML = name + ' <span>' + tag + '</span>';
-
-        var msgEl = document.getElementById('player-custom-msg');
-        if (msgEl) msgEl.textContent = appState.customMessage;
-
-        var rankEl = document.getElementById('display-rank');
-        if (rankEl) rankEl.textContent = appState.rank;
-
-        var headerLabel = document.getElementById('header-rank-label');
-        if (headerLabel) headerLabel.textContent = appState.rank.slice(0, 6);
-
-        var rrEl = document.getElementById('display-rr');
-        if (rrEl) rrEl.textContent = appState.rr + ' RR';
-
-        var barEl = document.getElementById('rr-bar');
-        if (barEl) barEl.style.width = Math.max(0, Math.min(100, appState.rr)) + '%';
-
-        var riotBtn = document.getElementById('settings-riot-login-btn');
-        if (riotBtn) {
-          riotBtn.textContent = appState.connected ? ('🎮 Connecté : ' + appState.riotId) : '🎮 Se connecter à Riot Games';
-        }
-
-        var infoEl = document.getElementById('settings-session-info');
-        if (infoEl) {
-          infoEl.textContent = appState.connected
-            ? ('Connecté : ' + appState.riotId + ' • Token : ' + (appState.token ? 'Actif en mémoire' : 'Non renseigné'))
-            : 'Statut : Non connecté • Aucun token en session.';
-        }
-
-        var modePill = document.getElementById('party-session-mode');
-        if (modePill) {
-          modePill.textContent = appState.token ? 'Mode : Token actif en session' : 'Mode : Simulation locale (aucun token)';
-        }
-
-        var banBanner = document.getElementById('temp-ban-banner');
-        var banDetail = document.getElementById('temp-ban-detail');
-        if (banBanner && banDetail) {
-          banBanner.style.display = appState.tempBan ? 'block' : 'none';
-          banDetail.textContent = appState.tempBan || '';
-        }
-
-        var leaderName = document.getElementById('party-leader-name');
-        var leaderTag = document.getElementById('party-leader-tag');
-        if (leaderName) leaderName.textContent = name;
-        if (leaderTag) leaderTag.textContent = tag;
-
-        var c = document.getElementById('party-count-text');
-        var s = document.getElementById('party-slot-counter');
-        if (c) c.textContent = appState.partyCount;
-        if (s) s.textContent = appState.partyCount + ' / 5';
-
-        var modeName = appState.modes[appState.modeIndex % appState.modes.length] || 'Unrated';
-        var selMode = document.getElementById('selected-mode-name');
-        var badgeMode = document.getElementById('party-mode-badge');
-        if (selMode) selMode.textContent = modeName;
-        if (badgeMode) badgeMode.textContent = modeName;
-      }
-
-      window.switchTab = function (tabName, btn) {
-        document.querySelectorAll('.tab-content').forEach(function (tab) { tab.classList.remove('active'); });
-        document.querySelectorAll('nav.bottom-nav .nav-item').forEach(function (nav) { nav.classList.remove('active'); });
-        var target = document.getElementById('tab-' + tabName);
-        if (target) target.classList.add('active');
-        if (btn && btn.classList) btn.classList.add('active');
-      };
-
-      window.toggleToolsDrawer = function () {
-        var drawer = document.getElementById('tools-drawer');
-        if (drawer) drawer.classList.toggle('open');
-      };
-
-      window.openTool = function (toolName) {
-        window.toggleToolsDrawer();
-        document.querySelectorAll('.tab-content').forEach(function (tab) { tab.classList.remove('active'); });
-        var badge = document.getElementById('dev-module-name');
-        if (badge) badge.textContent = toolName;
-        var devTab = document.getElementById('tab-dev');
-        if (devTab) devTab.classList.add('active');
-      };
-
-      window.goBackFromDev = function () {
-        window.switchTab('stats', document.querySelectorAll('nav.bottom-nav .nav-item')[1]);
-      };
-
-      window.openAuthPortal = function () {
-        document.getElementById('auth-riot-id').value = appState.riotId;
-        document.getElementById('auth-rank').value = appState.rank;
-        document.getElementById('auth-rr').value = appState.rr;
-        document.getElementById('auth-token').value = appState.token || '';
-        document.getElementById('auth-message').value = appState.customMessage || '';
-        document.getElementById('auth-accept-risks').checked = appState.connected;
-        document.getElementById('auth-portal').classList.add('open');
-      };
-
-      window.closeAuthPortal = function () {
-        document.getElementById('auth-portal').classList.remove('open');
-      };
-
-      window.saveAuthSession = function () {
-        var cb = document.getElementById('auth-accept-risks');
-        if (cb && !cb.checked) {
-          alert('Coche d\'abord la case de compréhension des risques.');
-          return;
-        }
-        var idVal = (document.getElementById('auth-riot-id').value || '').trim();
-        var rankVal = (document.getElementById('auth-rank').value || '').trim();
-        var rrVal = parseInt(document.getElementById('auth-rr').value, 10);
-        var tokenVal = (document.getElementById('auth-token').value || '').trim();
-        var msgVal = (document.getElementById('auth-message').value || '').trim();
-
-        if (idVal) appState.riotId = idVal;
-        if (rankVal) appState.rank = rankVal.toUpperCase();
-        if (!isNaN(rrVal)) appState.rr = Math.max(0, Math.min(100, rrVal));
-        appState.token = tokenVal;
-        if (msgVal) appState.customMessage = msgVal;
-        appState.connected = true;
-
-        persistState();
-        renderSessionUI();
-        window.closeAuthPortal();
-      };
-
-      window.clearAuthSession = function () {
-        appState.connected = false;
-        appState.token = '';
-        persistState();
-        renderSessionUI();
-        window.closeAuthPortal();
-      };
-
-      window.launchMatchFromApp = function () {
-        if (appState.tempBan) {
-          alert('Action bloquée : une restriction / ban temporaire est actif.');
-          return;
-        }
-        var title = document.getElementById('status-title');
-        var sub = document.getElementById('status-sub');
-        if (title) title.textContent = appState.token ? 'PARTIE LANCÉE (TOKEN ACTIF)' : 'PARTIE EN COURS (SIMULATION)';
-        if (sub) sub.textContent = appState.token ? 'Session active en mémoire' : 'Mode simulation locale';
-      };
-
-      window.dodgeCurrentMatch = function () {
-        appState.rr = Math.max(0, appState.rr - 3);
-        appState.tempBan = 'Dodge détecté : pénalité temporaire de 5 min (-3 RR).';
-        persistState();
-        renderSessionUI();
-      };
-
-      window.toggleTempBanTest = function () {
-        appState.tempBan = appState.tempBan ? null : 'Bannissement temporaire actif : restriction de file pendant 15 min.';
-        persistState();
-        renderSessionUI();
-      };
-
-      window.simulateMemberJoin = function () {
-        if (appState.partyCount < 5) appState.partyCount++;
-        renderSessionUI();
-      };
-
-      window.leaveParty = function () {
-        appState.partyCount = 1;
-        appState.inQueue = false;
-        renderSessionUI();
-      };
-
-      window.cycleGameMode = function () {
-        appState.modeIndex = (appState.modeIndex + 1) % appState.modes.length;
-        persistState();
-        renderSessionUI();
-      };
-
-      window.launchRangeMode = function () {
-        window.launchMatchFromApp();
-      };
-
-      window.toggleQueue = function (btn) {
-        appState.inQueue = !appState.inQueue;
-        var qText = document.getElementById('queue-status-text');
-        var qSub = document.getElementById('queue-sub-text');
-        if (qText) {
-          qText.textContent = appState.inQueue ? 'EN RECHERCHE' : 'INACTIF';
-          qText.style.color = appState.inQueue ? '#4ade80' : '#FF4655';
-        }
-        if (qSub) qSub.textContent = appState.inQueue ? 'Recherche de partie en cours...' : 'Prêt à entrer en file';
-        if (btn) btn.textContent = appState.inQueue ? 'ANNULER LA RECHERCHE' : 'TROUVER UNE PARTIE';
-      };
-
-      window.toggleAutoSection = function (id) {
-        var el = document.getElementById(id);
-        if (el) el.classList.toggle('open');
-      };
-
-      window.activateAutoQueue = function (btn) {
-        var active = btn.classList.toggle('active');
-        btn.textContent = active ? 'ACTIF' : 'ACTIVER';
-        var sum = document.getElementById('auto-queue-summary');
-        if (sum) sum.textContent = active ? 'File auto activée' : 'Appuyez pour configurer';
-      };
-
-      window.selectGroupBtn = function (btn, selector) {
-        document.querySelectorAll(selector).forEach(function (b) { b.classList.remove('active'); });
-        if (btn) btn.classList.add('active');
-      };
-
-      window.toggleFriendWatch = function (cb) {
-        var box = document.getElementById('watch-friends-box');
-        if (box) box.style.display = cb.checked ? 'block' : 'none';
-      };
-
-      window.switchAgentMode = function (mode, btn) {
-        document.querySelectorAll('#auto-agent-body .sub-tab-btn').forEach(function (b) { b.classList.remove('active'); });
-        if (btn) btn.classList.add('active');
-        document.getElementById('agent-mode-all').style.display = mode === 'all' ? 'block' : 'none';
-        document.getElementById('agent-mode-permap').style.display = mode === 'permap' ? 'block' : 'none';
-      };
-
-      var modalTempList = [];
-      window.openAgentModal = function (key, label) {
-        modalTempList = [];
-        document.getElementById('modal-map-title').textContent = 'Classer les agents • ' + label;
-        var roster = ['Jett', 'Reyna', 'Omen', 'Sova', 'Killjoy', 'Cypher', 'Raze', 'Phoenix', 'Viper'];
-        var grid = document.getElementById('modal-roster-grid');
-        grid.innerHTML = roster.map(function (ag) {
-          return '<button type="button" class="roster-agent-btn" onclick="pickAgentItem(\'' + ag + '\', this)">' + ag + '</button>';
-        }).join('');
-        document.getElementById('modal-selected-list').textContent = 'Sélection : aucun';
-        document.getElementById('agent-modal').classList.add('open');
-      };
-
-      window.pickAgentItem = function (ag, btn) {
-        var idx = modalTempList.indexOf(ag);
-        if (idx >= 0) {
-          modalTempList.splice(idx, 1);
-          btn.classList.remove('picked');
-        } else if (modalTempList.length < 5) {
-          modalTempList.push(ag);
-          btn.classList.add('picked');
-        }
-        document.getElementById('modal-selected-list').textContent = modalTempList.length
-          ? ('Ordre : ' + modalTempList.join(' → '))
-          : 'Sélection : aucun';
-      };
-
-      window.closeAgentModal = function () {
-        document.getElementById('agent-modal').classList.remove('open');
-      };
-
-      window.saveAgentModal = function () {
-        window.closeAgentModal();
-      };
-
-      window.refreshAllData = function (btn) {
-        if (!btn) return;
-        var prev = btn.textContent;
-        btn.textContent = '↻ Sync...';
-        renderSessionUI();
-        setTimeout(function () { btn.textContent = prev; }, 500);
-      };
-
-      window.selectPlatform = function (btn) {
-        document.querySelectorAll('.plat-btn').forEach(function (b) { b.classList.remove('active'); });
-        if (btn) btn.classList.add('active');
-      };
-
-      window.switchCareerSub = function (subName, btn) {
-        document.querySelectorAll('.sub-view').forEach(function (v) { v.classList.remove('active'); });
-        document.querySelectorAll('#tab-career .sub-tab-btn').forEach(function (b) { b.classList.remove('active'); });
-        var target = document.getElementById('sub-' + subName);
-        if (target) target.classList.add('active');
-        if (btn) btn.classList.add('active');
-      };
-
-      window.switchStoreSub = function (subName, btn) {
-        document.querySelectorAll('.store-view').forEach(function (v) { v.classList.remove('active'); });
-        document.querySelectorAll('#tab-store .sub-tab-btn').forEach(function (b) { b.classList.remove('active'); });
-        var target = document.getElementById('store-' + subName);
-        if (target) target.classList.add('active');
-        if (btn) btn.classList.add('active');
-      };
-
-      window.searchPlayer = function (btn) {
-        var input = document.getElementById('player-input');
-        if (!input || !input.value.trim()) return;
-        var parts = input.value.trim().split('#');
-        appState.riotId = (parts[0] || 'Joueur') + '#' + (parts[1] || 'EUW');
-        appState.connected = true;
-        persistState();
-        renderSessionUI();
-        if (btn) btn.textContent = '🔍';
-      };
-
-      window.triggerGameAnim = function () {
-        var t = document.getElementById('status-title');
-        var s = document.getElementById('status-sub');
-        if (t) t.textContent = 'PARTIE EN COURS • ASCENT';
-        if (s) s.textContent = 'Simulation active dans VALTHINKS';
-      };
-
-      window.inspectWeapon = function (weapon) {
-        alert('Arme : ' + weapon);
-      };
-
-      window.copyCode = function (btn, code) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).catch(function () {});
-        }
-        if (btn) {
-          var prev = btn.textContent;
-          btn.textContent = '✅ Copié !';
-          setTimeout(function () { btn.textContent = prev; }, 1200);
-        }
-      };
-
-      loadSavedState();
-      renderSessionUI();
-    })();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
