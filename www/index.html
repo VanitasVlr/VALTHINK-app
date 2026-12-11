@@ -83,6 +83,16 @@
       margin-bottom: 12px;
       font-size: 13px;
     }
+    .session-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #1e293b;
+      color: #93c5fd;
+    }
     .client-bar {
       display: flex;
       flex-wrap: wrap;
@@ -251,7 +261,7 @@
         <button class="drawer-close" onclick="closeAuthPortal()">✕</button>
       </div>
       <div class="risk-box">
-        <strong>⚠️ Risques liés à la connexion :</strong> en connectant ton compte ou un jeton de session, tu acceptes les risques liés à la sécurité du jeton (ne partage jamais ton token) et aux règles de l'éditeur (restrictions/bannissements en cas d'actions non officielles ou de dodge répété).
+        <strong>⚠️ Risques liés à la connexion :</strong> le jeton reste uniquement en mémoire pendant ta session (pas enregistré en clair dans le stockage local). L'usage d'un jeton pour des actions client (*dodge*, groupe, équipement) comporte des risques de sécurité si le jeton fuite et des pénalités possibles (perte de RR, restrictions ou ban) selon les règles de l'éditeur.
       </div>
       <label class="mini-label">PSEUDO#TAG</label>
       <input class="portal-input" id="auth-riot-id" type="text" placeholder="Ex: Nova#EUW">
@@ -260,13 +270,13 @@
         <input class="portal-input" id="auth-rank" type="text" placeholder="Ex: PLATINE 3">
         <input class="portal-input" id="auth-rr" type="number" min="0" max="100" placeholder="RR (0-100)" style="max-width:110px;">
       </div>
-      <label class="mini-label">JETON DE SESSION / TOKEN (OPTIONNEL)</label>
+      <label class="mini-label">JETON DE SESSION / TOKEN (SESSION ACTIVE UNIQUEMENT)</label>
       <input class="portal-input" id="auth-token" type="password" placeholder="Colle le token de session ou laisse vide">
       <label class="mini-label">MESSAGE D'ACCUEIL / NOTE</label>
       <input class="portal-input" id="auth-message" type="text" placeholder="Ton message personnalisé">
       <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; margin-bottom:12px; cursor:pointer;">
         <input type="checkbox" id="auth-accept-risks">
-        <span>Je comprends les risques de connexion, la gestion du token et les pénalités possibles (dodge / ban).</span>
+        <span>Je comprends les risques de connexion, la gestion du token en session et les pénalités possibles (dodge / ban).</span>
       </label>
       <div style="display:flex; gap:8px;">
         <button class="riot-btn" onclick="saveAuthSession()">Valider et synchroniser</button>
@@ -307,6 +317,7 @@
             <div class="mini-label">STATUT</div>
             <div class="party-state" id="party-state-text">DANS LE LOBBY</div>
             <div class="section-desc" style="margin:0;"><span id="party-count-text">1</span> membre(s) • <span id="party-privacy-text">CLOSED</span></div>
+            <div class="session-pill" id="party-session-mode">Mode : Simulation locale (aucun token)</div>
           </div>
           <div style="text-align:right;">
             <span class="mode-pill" id="party-mode-badge">Unrated</span>
@@ -479,16 +490,10 @@
           <div id="agent-mode-all">
             <div class="map-pick-card" id="map-card-all" onclick="openAgentModal('all', 'Toutes les cartes')">
               <span class="map-pick-name">Toutes les cartes</span>
-              <div class="map-pick-right"><div class="picked-badges" id="badges-all"></div><span>▸</span></div>
-            </div>
-          </div>
-
-          <div id="agent-mode-permap" style="display:none;">
-            <div class="map-pick-card" id="map-card-abyss" onclick="openAgentModal('abyss', 'Abyss')"><span class="map-pick-name">🌉 Abyss</span><div class="map-pick-right"><div class="picked-badges" id="badges-abyss"></div><span>▸</span></div></div>
-            <div class="map-pick-card" id="map-card-ascent" onclick="o
-                  <!-- ONGLET 2 : CARRIÈRE -->
+              <div class="map-pick-right"><div class="picked-badges" id="badges-all"></d
+             <!-- ONGLET 2 : CARRIÈRE -->
     <section id="tab-career" class="tab-content">
-      <div class="career-header-title"><span class="gold-bar"></span> CARRIÈRE <span class="loaded-tag" id="career-loaded-tag">[10 CHARGÉES]</span></div>
+      <div class="career-header-title"><span class="gold-bar"></span> CARRIÈRE <span class="loaded-tag" id="career-loaded-tag">[2 PARTIES]</span></div>
 
       <div class="filter-label">PLATEFORME</div>
       <div class="filter-row">
@@ -728,7 +733,7 @@
             <div class="cv-vp" id="collection-vp">41 300 <span>VP</span></div>
             <div class="cv-euro" id="collection-euro">≈ 379,92 €</div>
           </div>
-          <div class="cv-owned" id="collection-owned-count">97 / 1396 skins possédés</div>
+          <div class="cv-owned" id="collection-owned-count">6 skins actifs dans le compte</div>
         </div>
       </div>
 
@@ -795,8 +800,8 @@
               <div class="toggle-title">Afficher le niveau du compte</div>
               <div class="toggle-desc">Visible sur ta carte de joueur</div>
             </div>
-            <input type="checkbox" 
-    <!-- MENU LATÉRAL OUTILS -->
+            <input type="checkbo  
+                <!-- MENU LATÉRAL OUTILS -->
   <div class="drawer-overlay" id="tools-drawer" onclick="if(event.target === this) toggleToolsDrawer()">
     <div class="drawer-panel">
       <div class="drawer-header">
@@ -891,6 +896,8 @@
   <script>
     (function () {
       var STORAGE_KEY = 'valthinks_state_v1';
+      // URL optionnelle de backend HTTPS pour relayer la session et les actions (laisser vide en mode local)
+      var BACKEND_ENDPOINT = '';
 
       var appState = {
         connected: false,
@@ -947,6 +954,7 @@
           if (raw) {
             var parsed = JSON.parse(raw);
             appState = Object.assign({}, appState, parsed, {
+              token: '',
               equippedSkins: Object.assign({}, appState.equippedSkins, parsed.equippedSkins || {})
             });
           }
@@ -955,8 +963,28 @@
 
       function persistState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          // Ne jamais écrire le token sensible dans localStorage
+          var safeCopy = Object.assign({}, appState, { token: '' });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(safeCopy));
         } catch (e) {}
+      }
+
+      function sendClientAction(actionName, payload) {
+        if (!BACKEND_ENDPOINT || BACKEND_ENDPOINT.indexOf('https://') !== 0) {
+          return Promise.resolve({ mode: 'local', action: actionName, hasToken: Boolean(appState.token) });
+        }
+        return fetch(BACKEND_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: actionName,
+            riotId: appState.riotId,
+            token: appState.token || null,
+            payload: payload || {}
+          })
+        }).then(function (res) { return res.json(); }).catch(function () {
+          return { mode: 'local-fallback', action: actionName };
+        });
       }
 
       function splitRiotId(idText) {
@@ -1002,11 +1030,18 @@
           portalBtn.textContent = appState.connected ? ('● ' + idParts.name) : '🔐 Connexion';
         }
 
+        var modePill = document.getElementById('party-session-mode');
+        if (modePill) {
+          modePill.textContent = appState.token
+            ? 'Mode : Token actif en session'
+            : 'Mode : Simulation locale (aucun token)';
+        }
+
         var settingsInfo = document.getElementById('settings-session-info');
         if (settingsInfo) {
           settingsInfo.textContent = appState.connected
-            ? ('Connecté en tant que ' + appState.riotId + ' • Token : ' + (appState.token ? 'Actif (masqué)' : 'Non renseigné'))
-            : 'Statut : Non connecté • Aucun token actif.';
+            ? ('Connecté en tant que ' + appState.riotId + ' • Token : ' + (appState.token ? 'Actif en mémoire (non stocké)' : 'Non renseigné'))
+            : 'Statut : Non connecté • Aucun token en session.';
         }
 
         var banBanner = document.getElementById('temp-ban-banner');
@@ -1123,8 +1158,13 @@
         }
         appState.inQueue = true;
         appState.inMatch = true;
-        document.getElementById('status-title').textContent = 'Partie en cours (simulée)';
-        document.getElementById('status-sub').textContent = 'Session lancée depuis VALTHINKS';
+        sendClientAction('launch_match', {});
+        document.getElementById('status-title').textContent = appState.token
+          ? 'Partie lancée (session token active)'
+          : 'Partie en cours (simulation locale)';
+        document.getElementById('status-sub').textContent = appState.token
+          ? 'Action transmise avec le jeton de session'
+          : 'Aucun token : simulation côté application';
         persistState();
         renderApp();
       };
@@ -1134,6 +1174,7 @@
         appState.inQueue = false;
         appState.rr = Math.max(0, appState.rr - 3);
         appState.tempBan = 'Dodge détecté : pénalité temporaire de 5 min (-3 RR).';
+        sendClientAction('dodge_match', { rrDelta: -3 });
         document.getElementById('status-title').textContent = 'Partie esquivée (Dodge)';
         document.getElementById('status-sub').textContent = 'Retour au lobby avec pénalité';
         persistState();
@@ -1153,6 +1194,7 @@
         }
         var idx = appState.partyMembers.length + 1;
         appState.partyMembers.push({ name: 'Allié' + idx, tag: '#VAL' + idx, ready: true, owner: false });
+        sendClientAction('party_join', { memberCount: appState.partyMembers.length });
         persistState();
         renderApp();
       };
@@ -1161,6 +1203,7 @@
         appState.partyMembers = [appState.partyMembers[0]];
         appState.inQueue = false;
         appState.inMatch = false;
+        sendClientAction('party_leave', {});
         persistState();
         renderApp();
       };
@@ -1178,6 +1221,7 @@
           if (appState.ownedSkinsCatalog.indexOf(cleanSkin) === -1) {
             appState.ownedSkinsCatalog.push(cleanSkin);
           }
+          sendClientAction('equip_skin', { weapon: weapon, skin: cleanSkin });
           persistState();
           renderApp();
         }
@@ -1189,6 +1233,7 @@
           btn.textContent = '↻ Sync...';
           setTimeout(function () { btn.textContent = oldText; }, 500);
         }
+        sendClientAction('sync_all', {});
         renderApp();
       };
 
